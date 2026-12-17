@@ -121,6 +121,69 @@ def cmd_extract_vectors(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_probe_steering(args: argparse.Namespace) -> int:
+    """Fast diagnostic probe: prints layer L2 norms and tests steering on a tiny validation subset."""
+    val_examples = load_jsonl(args.validation, TaskExample)
+    runner = _build_runner(args)
+    bundle = SteeringVectorBundle.load(args.vectors) if not args.mock else None
+
+    if bundle is not None:
+        raw_norms = bundle.extraction_metadata.get("raw_l2_norms", {})
+        print("=== Extracted Vector Raw L2 Norms (sampled layers) ===", flush=True)
+        for pref, layer_map in sorted(raw_norms.items()):
+            sampled = {k: round(v, 3) for k, v in sorted(layer_map.items()) if int(k) % 4 == 0}
+            print(f"  {pref}: {sampled}", flush=True)
+
+    probe_layers = [int(x) for x in args.layers.split(",")]
+    probe_alphas = [float(x) for x in args.alphas.split(",")]
+
+    by_pref: Dict[str, List[TaskExample]] = {}
+    for ex in val_examples:
+        if len(ex.active_preferences) == 1:
+            by_pref.setdefault(ex.active_preferences[0], []).append(ex)
+
+    rows: List[Dict[str, object]] = []
+    for pref, examples in sorted(by_pref.items()):
+        subset = examples[: args.max_per_pref]
+        print(f"\n=== Probing preference: {pref} (n={len(subset)}) ===", flush=True)
+        for layer in probe_layers:
+            for alpha in probe_alphas:
+                cfg = SteeringConfig(
+                    specs={pref: SteeringSpec(layer=layer, alpha=alpha, apply_mode=args.apply_mode)},
+                    vector_bundle_path=args.vectors,
+                )
+                mr = PersonalizationMethodRunner(runner, cfg, bundle)
+                evals = []
+                for ex in subset:
+                    gen = mr.run_single(
+                        example_id=ex.id,
+                        method=MethodName.STEERING.value,
+                        user_prompt=ex.prompt,
+                        relevant_preferences=[pref],
+                        max_new_tokens=args.max_new_tokens,
+                    )
+                    evals.append(evaluate_generation(ex, gen))
+                n = max(1, len(evals))
+                row = {
+                    "preference": pref,
+                    "layer": layer,
+                    "alpha": alpha,
+                    "joint": round(sum(e.joint_success for e in evals) / n, 3),
+                    "adherence": round(sum(e.preference_adherence for e in evals) / n, 3),
+                    "task": round(sum(e.task_correctness for e in evals) / n, 3),
+                }
+                rows.append(row)
+                print(
+                    f"  L={layer:2d} alpha={alpha:4.2f} -> joint={row['joint']:.2f} "
+                    f"(adh={row['adherence']:.2f}, task={row['task']:.2f})",
+                    flush=True,
+                )
+
+    if args.output:
+        save_jsonl(rows, args.output)
+    return 0
+
+
 def cmd_tune_steering(args: argparse.Namespace) -> int:
     val_examples = load_jsonl(args.validation, TaskExample)
     runner = _build_runner(args)
@@ -140,6 +203,7 @@ def cmd_tune_steering(args: argparse.Namespace) -> int:
     for pref, examples in sorted(by_pref.items()):
         best_tuple = (-1.0, -1.0, -1.0, float("-inf"))
         best_choice: Optional[Dict[str, object]] = None
+        print(f"\n[tune-steering] Sweeping '{pref}' on {len(examples)} validation examples...", flush=True)
 
         for layer in candidate_layers:
             for alpha in candidate_alphas:
@@ -155,6 +219,7 @@ def cmd_tune_steering(args: argparse.Namespace) -> int:
                         method=MethodName.STEERING.value,
                         user_prompt=ex.prompt,
                         relevant_preferences=[pref],
+                        max_new_tokens=args.max_new_tokens,
                     )
                     evals.append(evaluate_generation(ex, gen))
 
@@ -173,6 +238,11 @@ def cmd_tune_steering(args: argparse.Namespace) -> int:
                     "task_correctness": task_rate,
                 }
                 sweep_log.append(row)
+                print(
+                    f"  {pref} L={layer:2d} alpha={alpha:4.2f} -> joint={joint_rate:.3f} "
+                    f"(adh={adherence_rate:.3f}, task={task_rate:.3f})",
+                    flush=True,
+                )
 
                 # Maximize joint success, then task correctness, then adherence, preferring smaller |alpha|.
                 score_tuple = (joint_rate, task_rate, adherence_rate, -abs(alpha))
@@ -241,7 +311,8 @@ def cmd_run_representation(args: argparse.Namespace) -> int:
             )
 
     for method in methods:
-        for ex in examples:
+        print(f"[run-representation] Running method='{method}' on {len(examples)} examples...", flush=True)
+        for idx, ex in enumerate(examples, start=1):
             full_profile = ex.user_profile_preferences or ex.active_preferences
             gen = method_runner.run_single(
                 example_id=ex.id,
@@ -257,6 +328,8 @@ def cmd_run_representation(args: argparse.Namespace) -> int:
             ev = evaluate_generation(ex, gen)
             generations.append(gen)
             evaluations.append(ev)
+            if idx % 20 == 0 or idx == len(examples):
+                print(f"  {method}: {idx}/{len(examples)} completed", flush=True)
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -305,7 +378,8 @@ def cmd_run_e2e(args: argparse.Namespace) -> int:
     traces: List[Dict[str, object]] = []
 
     for method in methods:
-        for scenario in scenarios:
+        print(f"[run-e2e] Running method='{method}' across {len(scenarios)} scenarios...", flush=True)
+        for s_idx, scenario in enumerate(scenarios, start=1):
             store = PreferenceStore()
             for turn in scenario.turns:
                 event, ext_tel = extractor.extract(turn.utterance)
@@ -471,6 +545,22 @@ def build_parser() -> argparse.ArgumentParser:
     p_ext.add_argument("--no-normalize", action="store_true")
     p_ext.add_argument("--seed", type=int, default=42)
     p_ext.set_defaults(func=cmd_extract_vectors)
+
+    # probe-steering
+    p_probe = sub.add_parser("probe-steering", help="Fast diagnostic probe of layer norms and alpha response.")
+    p_probe.add_argument("--validation", required=True)
+    p_probe.add_argument("--vectors", required=True)
+    p_probe.add_argument("--output", default=None)
+    p_probe.add_argument("--model-id", default="Qwen/Qwen3-8B")
+    p_probe.add_argument("--dtype", default="bfloat16")
+    p_probe.add_argument("--layers", default="12,18,24,30")
+    p_probe.add_argument("--alphas", default="0.5,1.0,1.5,2.0")
+    p_probe.add_argument("--apply-mode", default="decode_and_last_prompt")
+    p_probe.add_argument("--max-per-pref", type=int, default=3)
+    p_probe.add_argument("--max-new-tokens", type=int, default=160)
+    p_probe.add_argument("--seed", type=int, default=42)
+    p_probe.add_argument("--mock", action="store_true")
+    p_probe.set_defaults(func=cmd_probe_steering)
 
     # tune-steering
     p_tune = sub.add_parser("tune-steering", help="Sweep (layer, alpha) strictly on validation split.")
