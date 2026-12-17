@@ -53,12 +53,20 @@ class HFModelRunner:
         if self.tokenizer.pad_token_id is None:
             self.tokenizer.pad_token = self.tokenizer.eos_token
 
-        self.model = AutoModelForCausalLM.from_pretrained(
-            config.model_id,
-            revision=config.revision,
-            torch_dtype=torch_dtype,
-            device_map=config.device_map,
-        )
+        try:
+            self.model = AutoModelForCausalLM.from_pretrained(
+                config.model_id,
+                revision=config.revision,
+                dtype=torch_dtype,
+                device_map=config.device_map,
+            )
+        except TypeError:
+            self.model = AutoModelForCausalLM.from_pretrained(
+                config.model_id,
+                revision=config.revision,
+                torch_dtype=torch_dtype,
+                device_map=config.device_map,
+            )
         self.model.eval()
         self.hook_manager = SteeringHookManager(self.model)
 
@@ -84,7 +92,6 @@ class HFModelRunner:
         max_new_tokens: Optional[int] = None,
     ) -> Dict[str, Any]:
         import torch
-        from transformers import BaseStreamer
 
         self._call_count += 1
         prompt_text = self._format_chat(messages)
@@ -95,7 +102,9 @@ class HFModelRunner:
         first_token_time: List[float] = []
         start_time = time.perf_counter()
 
-        class _FirstTokenTimer(BaseStreamer):
+        class _FirstTokenTimer:
+            """Duck-typed streamer compatible across transformers v4 and v5."""
+
             def __init__(self) -> None:
                 self._seen_prompt = False
 
