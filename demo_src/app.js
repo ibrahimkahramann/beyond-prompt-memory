@@ -1,4 +1,4 @@
-/* Cinematic Scrollytelling Controller — Motion Choreography + 3D Physics Sandbox + EN/TR i18n */
+/* Cinematic Scrollytelling Controller — Smooth Single-Step Section Snap + 3D Physics + Natural EN/TR */
 
 const I18N = {
   en: {
@@ -168,98 +168,98 @@ const I18N = {
     },
   },
   tr: {
-    page_title: "Beyond Prompt Memory — Aktivasyon Yönlendirmenin Görsel Hikâyesi",
+    page_title: "Beyond Prompt Memory — Aktivasyon Yönlendirmesinin Görsel Anlatımı",
     nav_story: "Hikâye",
-    nav_sandbox: "Fizik Simülasyonu",
-    nav_results: "Deney Sonuçları",
+    nav_sandbox: "3B Simülasyon",
+    nav_results: "Sonuçlar",
     nav_repo: "GitHub & Makale ↗",
-    ch0_kicker: "İnteraktif Görsel Makale • Qwen/Qwen3-8B",
+    ch0_kicker: "İnteraktif Görsel Çalışma • Qwen/Qwen3-8B",
     ch0_title: "Beyond Prompt<br /><em>Memory.</em>",
     ch0_deck:
-      "Bir dil modeli tercihlerinizi her sohbette metin olarak tekrar etmeden yeni oturumlarda nasıl hatırlayabilir? 36 katmanlı bir sinir ağının içine girmek için aşağı kaydırın.",
-    ch0_fact1: "Katman 22 vektörüyle kısalık artışı, 0 ek prompt tokenı",
-    ch0_fact2: "Seçici metin belleği (genelde en güçlü referans)",
-    ch0_fact3: "Hibrit çok oturumlu başarı (-18.3 girdi tokenı/tur)",
+      "Bir dil modeli, kurallarınızı her sohbette baştan yazmadan yeni oturumlarda nasıl hatırlayabilir? 36 katmanlı bir sinir ağının içinde yolculuğa çıkmak için aşağı kaydırın.",
+    ch0_fact1: "Katman 22 vektörüyle daha kısa yanıtlar, 0 ek prompt tokenı",
+    ch0_fact2: "Seçici metin belleği (genel olarak en yüksek başarı)",
+    ch0_fact3: "Hibrit çok oturumlu başarı (tur başına 18,3 token daha az)",
     ch0_scroll: "Başlamak için kaydırın",
-    ch1_kicker: "01 • Modelin İçinde",
+    ch1_kicker: "01 • Modelin İçi",
     ch1_title: "Kelimeler sayı dalgalarına dönüşür.",
     ch1_p1:
-      "Modele <strong>&ldquo;DNS nasıl çalışır?&rdquo;</strong> diye sorduğunuzda, bir dil modeli harfleri insanlar gibi okumaz. Her metin parçası, ağın girişinden içeri süzülen bir koordinata—bir <strong>token vektörüne</strong>—dönüşür.",
+      "Modele <strong>&ldquo;DNS nasıl çalışır?&rdquo;</strong> diye sorduğunuzda, model harfleri bizim gibi okumaz. Her kelime parçası sayısal bir koordinata—bir <strong>token vektörüne</strong>—dönüşerek ağın girişinden içeri girer.",
     ch1_p2:
-      "Sağdaki yarı saydam cam prizmaların eğrisel sinaptik bağlar üzerinden nasıl sinyal ateşlediğini izleyin. Ateşlenen her nöron anlama kendi küçük katkısını ekleyerek daha zengin bir elektriksel örüntüyü bir sonraki sütuna aktarır.",
+      "Sağdaki cam prizmaların eğrisel sinapslar boyunca sinyal göndermesini izleyin. Uyarılan her nöron anlama kendi küçük katkısını ekleyerek sinyali bir sonraki katmana taşır.",
     ch1_note:
-      "Bir LLM'i milyarlarca öğrenilmiş ağırlıktan oluşan optik bir prizma gibi düşünün: sorunuz ışık olarak girer ve her sinaptik sıçrama onu doğru cevaba doğru büker.",
-    ch2_kicker: "02 • Artık Akış (Residual Stream)",
-    ch2_title: "Otuz altı cam düşünce odası.",
+      "Büyük bir dil modelini milyarlarca ağırlıktan oluşan dev bir prizma gibi düşünebilirsiniz: Sorunuz ışık gibi içeri girer ve her sinaptik adımda doğru cevaba doğru şekillenir.",
+    ch2_kicker: "02 • Ana Bilgi Akışı",
+    ch2_title: "Otuz altı katmanlı düşünce koridoru.",
     ch2_p1:
-      "<strong>Qwen/Qwen3-8B</strong> içinde sorunuz <strong>36 ardışık çözücü katmandan</strong> geçer. Bu 36 cam plakanın tam ortasından akan ortak bilgi nehrine <strong>artık akış (residual stream)</strong> denir.",
+      "<strong>Qwen/Qwen3-8B</strong> modelinde sorunuz art arda <strong>36 katmandan</strong> geçer. Tüm bu cam katmanların ortasından kesintisiz akan ortak bilgi hattına <strong>residual stream</strong> (ana bilgi akışı) adı verilir.",
     ch2_p2:
-      "İlk katmanlar dilbilgisini ve kelimeleri çözer. Orta katmanlar (Katman 16–24 civarı) yanıtın <em>nasıl</em> kurulacağını—kısa mı ayrıntılı mı, düz yazı mı madde listesi mi olacağını—şekillendirir. Son katmanlar ise tam olarak üretilecek kelimeyi netleştirir.",
+      "İlk katmanlar dilbilgisini ve temel kavramları çözer. Orta katmanlar (Katman 16–24) cevabın <em>nasıl</em> verileceğini—kısa mı uzun mu, düz yazı mı madde listesi mi olacağını—belirler. Son katmanlar ise ekrana yazılacak kelimeyi seçer.",
     ch2_tag: "36 katman • 4.096 boyut",
-    ch3_kicker: "03 • Mevcut Yaklaşım",
-    ch3_title: "Bugün asistanlar sadece kendilerini tekrar ediyor.",
+    ch3_kicker: "03 • Mevcut Yöntemin Sorunu",
+    ch3_title: "Bugün asistanlar aslında hatırlamıyor, tekrar okuyor.",
     ch3_p1:
-      "Bir asistana <em>&ldquo;Bundan sonra kısa yaz, madde listesi kullan ve teknik kısaltmaları aç&rdquo;</em> dediğinizi düşünün. Yeni bir oturum açıldığında model her şeyi unutmuştur.",
+      "Bir asistana <em>&ldquo;Bundan sonra kısa yaz, madde listesi kullan ve teknik kısaltmaları aç&rdquo;</em> dediğinizi varsayalım. Yeni bir sohbet açtığınızda model bunların hiçbirini bilmez.",
     ch3_p2:
-      "Hafıza illüzyonu yaratmak için geleneksel sistemler her istekte Katman 0'ın önüne ağır <strong>mavi prompt tokenları</strong> yığar. Her kural 36 katmandan baştan okunur—üstelik tam profildeki ilgisiz kurallar birbiriyle çakışabilir.",
+      "Bunu aşmak için mevcut uygulamalar, her sorunuzun önüne o kuralları gizlice <strong>mavi prompt tokenları</strong> olarak yeniden yapıştırır. Model her istekte tüm kuralları 36 katman boyunca baştan okur—üstelik profil büyüdükçe bir kural diğerini bozabilir.",
     ch3_note:
-      "Deneyimizde tam kullanıcı profilini her seferinde prompt'a eklemek, kısaltma açma başarısını <strong>%75'ten %40'a düşürdü</strong>; çünkü profildeki &ldquo;kısa yaz&rdquo; kuralı kısaltmaları açma kuralıyla çelişti.",
-    ch4_kicker: "04 • Yöntemimiz",
-    ch4_title: "Saf bir üslup yönünü ayrıştırmak.",
+      "Deneyimizde kullanıcının tüm profilini her istekte metin olarak vermek, kısaltma açma başarısını <strong>%75'ten %40'a düşürdü</strong>; çünkü profildeki &ldquo;kısa yaz&rdquo; talimatı kısaltmaları uzun uzun açmayı engelledi.",
+    ch4_kicker: "04 • Bizim Yöntemimiz",
+    ch4_title: "Üslubun model içindeki yönünü bulmak.",
     ch4_p1:
-      "Peki bir kullanıcı tercihini, model ağırlıklarını güncellemeden ve prompt metnini tekrarlamadan, modelin içinde tek bir geometrik ok olarak yakalayabilsek?",
+      "Peki bir tercihi, modelin ağırlıklarını değiştirmeden ve her seferinde metinle tekrarlamadan, modelin içindeki tek bir yön oku olarak çıkarabilir miyiz?",
     ch4_p2:
-      "<strong>108 eşleştirilmiş soruyu</strong> Qwen3-8B'den iki kez geçiriyoruz: üstteki mavi akış tercih talimatıyla, alttaki gri akış talimatsız. İki düşünceyi birbirinden çıkardığımızda konu içeriği sadeleşir ve geriye tek bir <strong>bakır yön vektörü</strong> kalır.",
-    ch4_tag: "108 eşleştirilmiş görev",
-    btn_sub_on: "<span>Çıkarma İşlemini Simüle Et (h<sub>talimatlı</sub> &minus; h<sub>bazal</sub>)</span>",
-    btn_sub_off: "<span>Çift Akışı Sıfırla (h<sub>talimatlı</sub> &amp; h<sub>bazal</sub>)</span>",
+      "<strong>108 farklı soruyu</strong> Qwen3-8B'den iki kez geçiriyoruz: Üstteki mavi akışta tercih talimatı var, alttaki gri akışta yok. İki durumun farkını aldığımızda sorunun konusu birbirini götürür; geriye yalnızca o üslubu temsil eden tek bir <strong>bakır yön vektörü</strong> kalır.",
+    ch4_tag: "108 eşleştirilmiş soru",
+    btn_sub_on: "<span>Farkı Hesapla (h<sub>talimatlı</sub> &minus; h<sub>bazal</sub>)</span>",
+    btn_sub_off: "<span>İki Akışı Tekrar Ayır (h<sub>talimatlı</sub> &amp; h<sub>bazal</sub>)</span>",
     ch5_kicker: "05 • İnteraktif 3B Fizik Simülasyonu",
     sb_joint_lbl: "Birleşik Başarı",
-    sb_task_lbl: "Bilgi Doğruluğu",
-    sb_tok_lbl: "Ek Girdi Tokenı",
-    sb_zero_title: "Sıfır katsayı (α = 0) özdeşlik kontrolü.",
+    sb_task_lbl: "Doğruluk",
+    sb_tok_lbl: "Ek Prompt Tokenı",
+    sb_zero_title: "Etki kapalı (α = 0): Temel modelle birebir aynı.",
     sb_zero_narration:
-      "Sıfır katsayı kontrolü (α = 0.00): yönlendirme kancası hiçbir değişiklik yapmaz; düz akış çizgileriyle Temel Model (Baseline) ile birebir aynı çıktıyı üretir.",
-    pref_concise: "Kısa Anlatım · L22",
+      "Güç katsayısı α = 0,00 olduğunda yönlendirme kancası hiçbir müdahalede bulunmaz. Akış çizgileri dümdüz ilerler ve model Temel Model (Baseline) ile harfi harfine aynı cevabı verir.",
+    pref_concise: "Kısa Yanıt · L22",
     pref_structured: "Madde Listesi · L24",
     pref_acronyms: "Kısaltma Açma · L20",
-    pref_combine: "Birleştir · L22+L24",
-    ch6_kicker: "06 • Ampirik Gerçeklik",
-    ch6_title: "Vektörlerin parladığı ve metnin hâlâ kazandığı yerler.",
+    pref_combine: "İkisini Birleştir · L22+L24",
+    ch6_kicker: "06 • Deney Sonuçları",
+    ch6_title: "Vektörlerin işe yaradığı ve metnin hâlâ üstün olduğu durumlar.",
     ch6_deck:
-      "Tek bir NVIDIA L4 GPU üzerinde <strong>1.350+ kontrollü üretimle</strong> beş yaklaşımı aynı model ve aynı decoding ayarlarıyla kıyasladık. Seçmece örnek yok: her kazanç, OOD düşüşü ve vektör çakışması aşağıda.",
+      "Tek bir NVIDIA L4 ekran kartında <strong>1.350'den fazla kontrollü üretimle</strong> beş yaklaşımı aynı model ve aynı ayarlarla karşılaştırdık. Yalnızca başarılı örnekleri değil; modelin nerede parladığını ve nerede zorlandığını şeffaf biçimde paylaşıyoruz.",
     tab_single: "Tek Tercih (n=120)",
-    tab_concise: "Kısa Anlatım (n=40)",
-    tab_ood: "Görülmeyen Görev OOD (n=30)",
+    tab_concise: "Kısa Yanıt (n=40)",
+    tab_ood: "Yeni Görev Türü OOD (n=30)",
     tab_multi: "Çoklu Tercih (n=48)",
-    tab_e2e: "Uçtan Uca Çok Oturumlu (n=90)",
-    stats_summary: "İstatistiksel anlamlılık (%95 bootstrap güven aralıkları & kesin McNemar p-değerleri)",
-    tk1_title: "Üslup yönlenir; sözlük bilgisi direnir.",
+    tab_e2e: "Çok Oturumlu Uçtan Uca (n=90)",
+    stats_summary: "İstatistiksel testler (%95 bootstrap güven aralıkları ve kesin McNemar p-değerleri)",
+    tk1_title: "Üslup kolayca yönlenir, sözlüksel bilgi zorlanır.",
     tk1_body:
-      "Kısa anlatım Katman 22 vektörüyle %97,5 doğrulukla <strong>+40 puan</strong> sıçrarken, rastgele teknik kısaltmaları açmak temel modelin altında kalır—çünkü sözlüksel hafıza tek bir doğrusal oka sığmaz.",
-    tk2_title: "İki vektör havada çakışır.",
+      "Kısa yanıt verme Katman 22 vektörüyle %97,5 doğruluk korunarak <strong>+40 puan</strong> artıyor. Ancak her kısaltmanın açılımını bilip yazmak üslup değil sözlüksel bilgi gerektirdiği için tek bir vektörle çözülemiyor.",
+    tk2_title: "İki vektör aynı anda uygulandığında çakışıyor.",
     tk2_body:
-      "Kısa Anlatım (L22) ve Madde Listesi (L24) vektörlerini aynı anda toplamak yıkıcı girişim yaratır: birleşik başarı <strong>%8,3'e</strong>, bilgi doğruluğu ise %75'ten %54'e çöker.",
-    tk3_title: "Hibrit çok oturumlu açığı kapatır.",
+      "Kısa Yanıt (L22) ve Madde Listesi (L24) vektörlerini aynı anda toplamak iç akışta girişim yaratıyor: birleşik başarı <strong>%8,3'e</strong>, bilgi doğruluğu ise %75'ten %54'e düşüyor.",
+    tk3_title: "Hibrit yaklaşım çok oturumlu senaryoda farkı kapatıyor.",
     tk3_body:
-      "Biçimsel tercihleri vektöre, sözlüksel kuralları metne yönlendiren hibrit yaklaşım uçtan uca diyaloglarda seçici metinle başa baş kalır (<strong>%84,4 vs %83,3</strong>) ve tur başına 18,3 token tasarruf eder.",
-    replay_kicker: "Gerçek Model Çıktıları • Qwen/Qwen3-8B (İngilizce Deney Verisi)",
-    replay_extra_sum: "Kalan 3 yöntemi ve tam çıkarım izini incele",
-    close_title: "Tüm matematik, kod ve veri seti mi lazım?",
+      "Biçimsel tercihleri vektörle, sözlüksel kuralları ise kısa metinle veren hibrit yapı; uçtan uca diyaloglarda seçici metinle başa baş sonuç alırken (<strong>%84,4 vs %83,3</strong>) tur başına 18,3 token tasarruf sağlıyor.",
+    replay_kicker: "Gerçek Model Kayıtları • Qwen/Qwen3-8B (Orijinal İngilizce Çıktılar)",
+    replay_extra_sum: "Diğer 3 yöntemin yanıtlarını ve sistem izini göster",
+    close_title: "Tüm kod, veri seti ve teknik rapora göz atın.",
     close_body:
-      "Tüm kontrastif vektör kodları, sızıntısız 180 soruluk deney seti, Colab GPU notebook'u ve 6 sayfalık araştırma raporu GitHub'da açık kaynak olarak yayında.",
+      "Vektör çıkarma kodları, sızıntısız 180 soruluk test seti, Colab GPU notebook'u ve 6 sayfalık İngilizce araştırma raporu GitHub'da açık kaynak olarak yer alıyor.",
     close_paper: "6 Sayfalık Raporu Oku ↗",
-    close_repo: "GitHub Deposuna Git",
+    close_repo: "GitHub Deposu",
     layer_word: "Katman",
     session_word: "Oturum",
-    extractor_lbl: "LLM Çıkarıcı:",
-    stored_lbl: "Kayıtlı Profil:",
-    active_lbl: "Bu Turda Aktif:",
-    suppressed_lbl: "Tek Seferlik Bastırılan:",
-    empty_word: "boş",
+    extractor_lbl: "Tercih Çıkarıcı:",
+    stored_lbl: "Kayıtlı Tercihler:",
+    active_lbl: "Bu Turda Etkin:",
+    suppressed_lbl: "Bu Turluk Bastırılan:",
+    empty_word: "yok",
     none_word: "yok",
     state_only_msg: (nextIdx) =>
-      `Bu oturum yalnızca kullanıcının bellek durumunu günceller. Önceki sohbet geçmişi olmadan yeni bir oturumda modelin nasıl yanıt verdiğini görmek için yukarıdan <strong>S${nextIdx}</strong> seçin.`,
+      `Bu oturum yalnızca kullanıcının tercih hafızasını günceller. Modelin önceki sohbeti görmeden bir sonraki yeni oturumda nasıl yanıt verdiğini kıyaslamak için yukarıdan <strong>S${nextIdx}</strong> sekmesine geçin.`,
     verdict_pass: "BAŞARILI",
     verdict_isolated: "0 SIZINTI · İZOLE",
     verdict_fail: "BAŞARISIZ",
@@ -277,59 +277,59 @@ const I18N = {
       hybrid: "Hibrit",
     },
     scenarios: {
-      ms_A_persist_concise_01: "Kalıcılık & OOD",
+      ms_A_persist_concise_01: "Kalıcılık & Yeni Görev",
       ms_B_override_expand_acronyms_01: "Tek Seferlik İstisna",
       ms_C_cancel_structured_01: "Tercih İptali",
       ms_E_isolation_expand_acronyms_01: "Kullanıcı İzolasyonu",
     },
     edCaptions: {
       single:
-        "Track 1 Tek Tercih (n = 120): Saf Yönlendirme, sıfır ek prompt tokenıyla Temel Modeli anlamlı biçimde geçer (+14,2 puan, p = 0,0095); Seçici Metin ise %80,0 ile genel liderdir.",
+        "Deney 1 — Tek Tercih (n = 120): Saf Yönlendirme, prompt'a tek kelime eklemeden Temel Modeli anlamlı biçimde geçiyor (+14,2 puan, p = 0,0095). Genel lider ise %80,0 ile Seçici Metin.",
       concise:
-        "Biçimsel Davranış — Kısa Anlatım (n = 40): Aktivasyon yönlendirmesi %97,5 bilgi doğruluğunu koruyarak Temel Modele göre +40,0 puan sıçrama (%25 → %65) sağlar.",
+        "Biçimsel Tercih — Kısa Yanıt (n = 40): Aktivasyon yönlendirmesi, bilgi doğruluğunu %97,5 düzeyinde koruyarak Temel Modele göre +40,0 puan artış (%25 → %65) sağlıyor.",
       ood:
-        "Görülmeyen Görev Ailesi — Seçenek Karşılaştırma (n = 30): Vektör çıkarımında hiç görülmedi. Yönlendirme OOD'de -27,8 puan düşerken Seçici Metin %73,3'te sağlam kalır.",
+        "Hiç Görülmemiş Görev Türü — Seçenek Karşılaştırma (n = 30): Vektör çıkarımında bu görev türü hiç kullanılmadı. Yönlendirme yeni görevde -27,8 puan gerilerken, Seçici Metin %73,3 ile istikrarını koruyor.",
       multi:
-        "Çoklu Tercih Birleşimi (n = 48): 2–3 vektörü aynı anda toplamak ciddi girişim yaratır (%8,3 birleşik başarı, %54,2 bilgi doğruluğu). Seçici Metin %41,7 (%89,6 doğruluk) ile en dayanıklı yöntemdir.",
+        "Çoklu Tercih Birleşimi (n = 48): Birden fazla vektörü aynı anda toplamak güçlü girişim oluşturuyor (%8,3 başarı, %54,2 doğruluk). Seçici Metin %41,7 başarı (%89,6 doğruluk) ile açık ara en dayanıklı seçenek.",
       e2e:
-        "Track 2 Uçtan Uca Çok Oturumlu (36 Senaryo, n = 90 Görev Turu): Doğal dil tercih çıkarımıyla Hibrit (%84,4), Seçici Metin ile başa baş kalırken (%83,3, p = 1,0) tur başına -18,3 girdi tokenı tasarruf eder.",
+        "Deney 2 — Çok Oturumlu Uçtan Uca (36 Senaryo, n = 90 Tur): Doğal dilden tercih çıkarımıyla birlikte Hibrit (%84,4), Seçici Metin ile başa baş (%83,3, p = 1,0) performans verirken tur başına 18,3 girdi tokenı tasarruf ediyor.",
     },
     sandbox: {
       concise: {
-        title: "Katman 22'de akışı bükün.",
+        title: "Katman 22'de akışı odaklayın.",
         narration:
-          "Sıfır tercih metni. Katman 22'deki bakır kuvvet alanı akış çizgilerini pürüzsüzce içeri toplar—%100 bilgi doğruluğuyla %91,7 doğrulama başarısına ulaşır.",
+          "Prompt'a tek kelime talimat eklemeden: Katman 22'deki yön vektörü bilgi akışını pürüzsüzce daraltıyor ve %100 bilgi doğruluğuyla %91,7 doğrulama başarısına ulaşıyor.",
         sampleAtZero:
-          'Temel Model (α=0.0): "DNS stands for Domain Name System, and it plays a crucial role..." (125+ kelime, kelime sınırını aşar)',
+          'Temel Model (α=0.0): "DNS stands for Domain Name System, and it plays a crucial role..." (125+ kelime — kısalık sınırını aşıyor)',
         sampleAtSteer:
-          'Yönlendirilmiş @ L22 (α=1.5): "Domain Name System (DNS) maps hostnames to IP addresses via hierarchical resolvers and caches records using TTL." (19 kelime, %100 bilgi korundu)',
+          'Yönlendirme @ L22 (α=1.5): "Domain Name System (DNS) maps hostnames to IP addresses via hierarchical resolvers and caches records using TTL." (19 kelime — tüm temel bilgiler eksiksiz)',
       },
       structured: {
-        title: "Katman 24'te akışı şeritlere ayırın.",
+        title: "Katman 24'te yanıtı maddelere ayırın.",
         narration:
-          "Katman 24'te kuvvet alanı artık akışı üç düzenli paralel şeride ayırır—hiç metin talimatı olmadan yapılandırılmış madde listesi (%83,3 doğrulama başarısı) üretir.",
+          "Katman 24'teki kuvvet alanı akışı üç düzenli paralel şeride bölüyor; modele hiç metin talimatı vermeden %83,3 oranında düzenli madde listesi elde ediliyor.",
         sampleAtZero:
-          "Temel Model (α=0.0): Talimat yokken düz metin veya garantisiz başlık yapısı üretilir.",
+          "Temel Model (α=0.0): Talimat verilmediğinde düz paragraf veya tutarsız başlıklar üretiliyor.",
         sampleAtSteer:
-          "Yönlendirilmiş @ L24 (α=1.0):\n- Açık soketleri yeniden kullanarak el sıkışma gecikmesini azaltır\n- Eşzamanlı yükü sınırlayarak veritabanı tükenmesini önler\n- Boştaki bağlantıları güvenle geri dönüştürür.",
+          "Yönlendirme @ L24 (α=1.0):\n- Açık bağlantıları yeniden kullanarak gecikmeyi azaltır\n- Eşzamanlı yükü sınırlayarak veritabanının kilitlenmesini önler\n- Boştaki bağlantıları güvenle havuza geri döndürür.",
       },
       expand_acronyms: {
-        title: "Katman 20'de zayıf sözlüksel sapma.",
+        title: "Katman 20'de kısaltma açma neden zorlanır?",
         narration:
-          "Dağınık kuvvet oklarına dikkat edin: MVCC, FPGA, DNS gibi kısaltmaları açmak genel bir üslup kayması değil sözlüksel hafıza gerektirir—bu yüzden başarı %50,0'da tavan yapar.",
+          "Dağınık kuvvet oklarına dikkat edin: MVCC, FPGA veya DNS gibi kısaltmaların tam açılımını yazmak bir üslup ayarı değil sözlüksel hafıza gerektirir; bu yüzden başarı %50,0'da kalır.",
         sampleAtZero:
-          "Temel Model (α=0.0): Yaygın kısaltmaları doğal olarak ~%57 açar, ancak uzmanlık kısaltmalarını kaçırır.",
+          "Temel Model (α=0.0): Bilinen kısaltmaları kendiliğinden ~%57 oranında açıyor, ancak uzmanlık kısaltmalarını atlıyor.",
         sampleAtSteer:
-          "Yönlendirilmiş @ L20 (α=1.5): En fazla %50,0 uyuma ulaşır (%100 doğruluk)—bu yüzden Hibrit yönlendirici kısaltma açmayı otomatik olarak metne bırakır.",
+          "Yönlendirme @ L20 (α=1.5): En fazla %50,0 uyuma çıkabiliyor (%100 doğruluk). Bu yüzden Hibrit sistemimiz kısaltma açmayı otomatik olarak metin yoluna bırakıyor.",
       },
       combine: {
-        title: "Katman 22 ve 24'te vektör çarpışması.",
+        title: "Katman 22 ve 24'te vektör çakışması.",
         narration:
-          "Yıkıcı çoklu vektör girişimi: Katman 22 (Kısa) ve Katman 24 (Madde Listesi) aynı anda etkinleşince akış çizgileri türbülansa girer—çoklu tercih başarısı %8,3'e çöker.",
+          "İki vektör aynı anda uygulandığında yıkıcı girişim oluşur: Katman 22 (Kısa Yanıt) ve Katman 24 (Madde Listesi) akışı girdaba sokar, çoklu tercih başarısı %8,3'e iner.",
         sampleAtZero:
           "Temel Model (α=0.0): %8,3 çoklu tercih başarısı, %75,0 bilgi doğruluğu.",
         sampleAtSteer:
-          'Gerçek Hata (mp_cs_qa_01): 10 adet telgraf tarzı madde üretir ("- faster deployments: pre-built, tested servers..."), 85/75 kelimeyi aşar ve zorunlu "no_drift" bilgisini düşürür (%54,2 doğruluk).',
+          'Gerçek Hata Örneği (mp_cs_qa_01): Model 10 adet çok kısa telgraf maddesi üretiyor ("- faster deployments: pre-built, tested servers..."), 75 kelime sınırını 85 kelimeyle aşıyor ve önemli bir bilgiyi ("no_drift") unutuyor (%54,2 doğruluk).',
       },
     },
   },
@@ -390,10 +390,137 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
     }
   }
 
+  // --- Silky Controlled Single-Step Section Scroller (Prevents Accidental Skipping) ---
+  let isAnimatingScroll = false;
+  let wheelLockUntil = 0;
+  let wheelAccum = 0;
+  let wheelResetTimer = null;
+
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  function smoothScrollToChapter(targetIdx) {
+    const clamped = Math.max(0, Math.min(chapters.length - 1, targetIdx));
+    const targetEl = chapters[clamped];
+    if (!targetEl) return;
+
+    const startY = window.scrollY;
+    const endY = targetEl.offsetTop;
+    if (Math.abs(endY - startY) < 4) {
+      applyChapter(clamped);
+      return;
+    }
+
+    isAnimatingScroll = true;
+    applyChapter(clamped);
+    const duration = 820;
+    const startTime = performance.now();
+
+    function step(now) {
+      const elapsed = now - startTime;
+      const t = Math.min(1, elapsed / duration);
+      const eased = easeInOutCubic(t);
+      window.scrollTo(0, startY + (endY - startY) * eased);
+      if (t < 1) {
+        requestAnimationFrame(step);
+      } else {
+        window.scrollTo(0, endY);
+        isAnimatingScroll = false;
+        // Brief inertia cooldown so fast trackpad momentum stops cleanly at this chapter
+        wheelLockUntil = performance.now() + 260;
+        wheelAccum = 0;
+      }
+    }
+    requestAnimationFrame(step);
+  }
+
+  // Intercept wheel on story chapters (0..5) so each scroll advances exactly ONE chapter smoothly.
+  // Inside Chapter 6 (long editorial section), allow normal reading scroll; scrolling up at the very top snaps cleanly back to Chapter 5.
+  window.addEventListener(
+    "wheel",
+    (e) => {
+      if (e.ctrlKey || e.metaKey) return; // Allow browser pinch-zoom
+
+      // Allow native scroll inside scrollable sub-containers if any
+      const ch6 = chapters[6];
+      const ch6Top = ch6 ? ch6.offsetTop : Infinity;
+      const inLongEditorial = window.scrollY >= ch6Top - 8;
+
+      if (inLongEditorial) {
+        if (e.deltaY < 0 && window.scrollY <= ch6Top + 14) {
+          e.preventDefault();
+          const now = performance.now();
+          if (isAnimatingScroll || now < wheelLockUntil) return;
+          smoothScrollToChapter(5);
+        }
+        return;
+      }
+
+      e.preventDefault();
+      const now = performance.now();
+      if (isAnimatingScroll || now < wheelLockUntil) return;
+
+      wheelAccum += e.deltaY;
+      clearTimeout(wheelResetTimer);
+      wheelResetTimer = setTimeout(() => {
+        wheelAccum = 0;
+      }, 140);
+
+      // Require a deliberate scroll gesture threshold so tiny trackpad jitters never misfire
+      if (Math.abs(wheelAccum) < 28) return;
+
+      const dir = wheelAccum > 0 ? 1 : -1;
+      wheelAccum = 0;
+      smoothScrollToChapter(activeChapter + dir);
+    },
+    { passive: false }
+  );
+
+  // Keyboard navigation (ArrowDown / ArrowUp / PageDown / PageUp) snaps cleanly by 1 chapter in story zone
+  window.addEventListener("keydown", (e) => {
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+    const ch6 = chapters[6];
+    const ch6Top = ch6 ? ch6.offsetTop : Infinity;
+    const inLongEditorial = window.scrollY >= ch6Top - 8;
+
+    if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !e.shiftKey)) {
+      if (!inLongEditorial) {
+        e.preventDefault();
+        if (!isAnimatingScroll) smoothScrollToChapter(activeChapter + 1);
+      }
+    } else if (e.key === "ArrowUp" || e.key === "PageUp") {
+      if (!inLongEditorial || window.scrollY <= ch6Top + 14) {
+        e.preventDefault();
+        if (!isAnimatingScroll) smoothScrollToChapter(activeChapter - 1);
+      }
+    }
+  });
+
+  // Wire anchor links and rail dots to the exact same silky chapter stepper
+  document.querySelectorAll('a[href^="#ch-"]').forEach((link) => {
+    link.addEventListener("click", (e) => {
+      const id = link.getAttribute("href").slice(1);
+      const idx = chapters.findIndex((c) => c.id === id);
+      if (idx >= 0) {
+        e.preventDefault();
+        smoothScrollToChapter(idx);
+      }
+    });
+  });
+
+  railDots.forEach((dot, idx) => {
+    dot.addEventListener("click", () => smoothScrollToChapter(idx));
+  });
+
   function onScroll() {
     const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
     const frac = Math.min(1, Math.max(0, window.scrollY / maxScroll));
     if (progressBar) progressBar.style.width = `${(frac * 100).toFixed(2)}%`;
+
+    if (isAnimatingScroll) return;
 
     const midY = window.innerHeight * 0.48;
     let bestCh = activeChapter;
@@ -407,12 +534,6 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
-  railDots.forEach((dot) => {
-    dot.addEventListener("click", () => {
-      const target = document.getElementById(dot.dataset.goto);
-      if (target) target.scrollIntoView({ behavior: "smooth" });
-    });
-  });
   applyChapter(0);
   onScroll();
 
