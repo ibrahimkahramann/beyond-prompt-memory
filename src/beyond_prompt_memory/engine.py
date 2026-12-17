@@ -166,6 +166,94 @@ class HFModelRunner:
             "is_cold_start": self._call_count == 1,
         }
 
+    def generate_messages_batch(
+        self,
+        messages_list: List[List[Dict[str, str]]],
+        steering_vectors: Optional[Sequence[ActiveSteering]] = None,
+        max_new_tokens: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
+        """Left-padded batched generation for high-throughput evaluation on homogeneous steering specs.
+
+        Because left-padding aligns every sequence's final prompt token at index `-1`,
+        `decode_and_last_prompt` steering hooks remain mathematically aligned across the batch.
+        """
+        import torch
+
+        if not messages_list:
+            return []
+        if len(messages_list) == 1:
+            return [
+                self.generate_messages(
+                    messages_list[0],
+                    steering_vectors=steering_vectors,
+                    max_new_tokens=max_new_tokens,
+                )
+            ]
+
+        self._call_count += 1
+        prompts = [self._format_chat(msgs) for msgs in messages_list]
+        orig_padding_side = self.tokenizer.padding_side
+        self.tokenizer.padding_side = "left"
+        try:
+            device = next(self.model.parameters()).device
+            encoded = self.tokenizer(prompts, return_tensors="pt", padding=True).to(device)
+        finally:
+            self.tokenizer.padding_side = orig_padding_side
+
+        padded_input_len = int(encoded["input_ids"].shape[1])
+        true_input_lens = [int(x) for x in encoded["attention_mask"].sum(dim=1).tolist()]
+
+        start_time = time.perf_counter()
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+            torch.cuda.reset_peak_memory_stats()
+
+        gen_kwargs: Dict[str, Any] = {
+            "max_new_tokens": max_new_tokens or self.config.max_new_tokens,
+            "do_sample": self.config.do_sample,
+            "pad_token_id": self.tokenizer.pad_token_id,
+        }
+        if self.config.do_sample:
+            gen_kwargs["temperature"] = self.config.temperature
+            gen_kwargs["top_p"] = self.config.top_p
+
+        active = list(steering_vectors or [])
+        with torch.no_grad(), self.hook_manager.apply(active):
+            output_ids = self.model.generate(**encoded, **gen_kwargs)
+
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+            peak_vram_mb = float(torch.cuda.max_memory_allocated() / (1024 * 1024))
+        else:
+            peak_vram_mb = 0.0
+
+        total_ms = (time.perf_counter() - start_time) * 1000.0
+        per_item_ms = total_ms / len(messages_list)
+
+        results: List[Dict[str, Any]] = []
+        eos_id = self.tokenizer.eos_token_id
+        pad_id = self.tokenizer.pad_token_id
+        for i in range(len(messages_list)):
+            gen_ids = output_ids[i, padded_input_len:]
+            # Count non-pad generated tokens accurately.
+            valid_tokens = [
+                int(t) for t in gen_ids.tolist() if t != pad_id and t != eos_id
+            ]
+            text = self.tokenizer.decode(gen_ids, skip_special_tokens=True).strip()
+            results.append(
+                {
+                    "text": text,
+                    "input_tokens": true_input_lens[i],
+                    "output_tokens": len(valid_tokens),
+                    "ttft_ms": 0.0,  # Batched run; single-request TTFT is measured with batch_size=1.
+                    "total_latency_ms": per_item_ms,
+                    "peak_vram_mb": peak_vram_mb,
+                    "is_cold_start": False,
+                    "is_batched": True,
+                }
+            )
+        return results
+
 
 class MockModelRunner:
     """Deterministic CPU mock runner for fast unit testing of all pipelines and evaluators."""
@@ -246,3 +334,18 @@ class MockModelRunner:
             "peak_vram_mb": 0.0,
             "is_cold_start": len(self.call_history) == 1,
         }
+
+    def generate_messages_batch(
+        self,
+        messages_list: List[List[Dict[str, str]]],
+        steering_vectors: Optional[Sequence[ActiveSteering]] = None,
+        max_new_tokens: Optional[int] = None,
+    ) -> List[Dict[str, Any]]:
+        return [
+            self.generate_messages(
+                msgs,
+                steering_vectors=steering_vectors,
+                max_new_tokens=max_new_tokens,
+            )
+            for msgs in messages_list
+        ]

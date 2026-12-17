@@ -138,3 +138,83 @@ class PersonalizationMethodRunner:
             model_id=self.runner.model_id,
             metadata=dict(extra_metadata or {}),
         )
+
+    def run_homogeneous_batch(
+        self,
+        items: Sequence[Dict[str, object]],
+        method: str,
+        relevant_preferences: Sequence[str],
+        alpha_override: Optional[float] = None,
+        max_new_tokens: Optional[int] = None,
+    ) -> List[GenerationResult]:
+        """Run a batch of items sharing identical `relevant_preferences` (and thus identical steering hooks)."""
+        if not items:
+            return []
+        method_enum = MethodName(method)
+        steered_prefs: List[str] = []
+        if method_enum == MethodName.STEERING:
+            steered_prefs = sorted(set(relevant_preferences))
+        elif method_enum == MethodName.HYBRID:
+            steerable_set = set(self.steering_config.hybrid_steered_preferences)
+            steered_prefs = [
+                p
+                for p in sorted(set(relevant_preferences))
+                if p in steerable_set and self.steering_config.get_spec(p) is not None
+            ]
+
+        active_steerings = self._build_steering_list(steered_prefs, alpha_override=alpha_override)
+        messages_list: List[List[Dict[str, str]]] = []
+        per_item_text_prefs: List[List[str]] = []
+
+        for item in items:
+            if method_enum in (MethodName.BASELINE, MethodName.STEERING):
+                t_prefs: List[str] = []
+            elif method_enum == MethodName.FULL_PROFILE:
+                prof = item.get("full_profile_preferences") or relevant_preferences
+                t_prefs = sorted(set(prof))  # type: ignore[arg-type]
+            elif method_enum == MethodName.SELECTIVE_TEXT:
+                t_prefs = sorted(set(relevant_preferences))
+            elif method_enum == MethodName.HYBRID:
+                t_prefs = [p for p in sorted(set(relevant_preferences)) if p not in steered_prefs]
+            else:
+                raise ValueError(f"Unknown method: {method}")
+
+            sys_prompt = build_system_prompt(t_prefs)
+            if method_enum in (MethodName.BASELINE, MethodName.STEERING):
+                assert sys_prompt == BASE_SYSTEM_PROMPT
+            per_item_text_prefs.append(t_prefs)
+            messages_list.append(build_chat_messages(sys_prompt, str(item["user_prompt"])))
+
+        raw_list = self.runner.generate_messages_batch(  # type: ignore[attr-defined]
+            messages_list=messages_list,
+            steering_vectors=active_steerings,
+            max_new_tokens=max_new_tokens,
+        )
+
+        out: List[GenerationResult] = []
+        for item, t_prefs, raw in zip(items, per_item_text_prefs, raw_list):
+            meta = dict(item.get("extra_metadata") or {})  # type: ignore[arg-type]
+            if raw.get("is_batched"):
+                meta["is_batched"] = True
+            out.append(
+                GenerationResult(
+                    example_id=str(item["example_id"]),
+                    method=method_enum.value,
+                    response_text=raw["text"],
+                    input_tokens=int(raw["input_tokens"]),
+                    output_tokens=int(raw["output_tokens"]),
+                    ttft_ms=float(raw["ttft_ms"]),
+                    total_latency_ms=float(raw["total_latency_ms"]),
+                    peak_vram_mb=float(raw["peak_vram_mb"]),
+                    applied_preferences_text=t_prefs,
+                    applied_preferences_steered=[
+                        s.preference for s in active_steerings if s.alpha != 0.0
+                    ],
+                    steering_layers={s.preference: s.layer for s in active_steerings},
+                    steering_alphas={s.preference: s.alpha for s in active_steerings},
+                    is_cold_start=bool(raw["is_cold_start"]),
+                    model_id=self.runner.model_id,
+                    metadata=meta,
+                )
+            )
+        return out

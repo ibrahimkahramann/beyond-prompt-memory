@@ -213,15 +213,25 @@ def cmd_tune_steering(args: argparse.Namespace) -> int:
                 )
                 method_runner = PersonalizationMethodRunner(runner, cfg, bundle)
                 evals: List[EvaluationResult] = []
-                for ex in examples:
-                    gen = method_runner.run_single(
-                        example_id=ex.id,
+                batch_size = max(1, getattr(args, "batch_size", 1))
+                for start in range(0, len(examples), batch_size):
+                    chunk = examples[start : start + batch_size]
+                    batch_items = [
+                        {
+                            "example_id": ex.id,
+                            "user_prompt": ex.prompt,
+                            "full_profile_preferences": ex.user_profile_preferences or [pref],
+                        }
+                        for ex in chunk
+                    ]
+                    gens = method_runner.run_homogeneous_batch(
+                        items=batch_items,
                         method=MethodName.STEERING.value,
-                        user_prompt=ex.prompt,
                         relevant_preferences=[pref],
                         max_new_tokens=args.max_new_tokens,
                     )
-                    evals.append(evaluate_generation(ex, gen))
+                    for ex, gen in zip(chunk, gens):
+                        evals.append(evaluate_generation(ex, gen))
 
                 n = max(1, len(evals))
                 joint_rate = sum(e.joint_success for e in evals) / n
@@ -310,9 +320,21 @@ def cmd_run_representation(args: argparse.Namespace) -> int:
                 max_new_tokens=16,
             )
 
+    batch_size = max(1, getattr(args, "batch_size", 1))
+    latency_bench_n = max(0, getattr(args, "latency_bench_n", 0))
+
     for method in methods:
-        print(f"[run-representation] Running method='{method}' on {len(examples)} examples...", flush=True)
-        for idx, ex in enumerate(examples, start=1):
+        print(
+            f"[run-representation] Running method='{method}' on {len(examples)} examples "
+            f"(batch_size={batch_size}, single_req_latency_n={latency_bench_n})...",
+            flush=True,
+        )
+        # First `latency_bench_n` examples run at batch_size=1 for exact single-request TTFT/p50/p95/VRAM.
+        single_slice = examples[:latency_bench_n] if batch_size > 1 else examples
+        batched_slice = examples[latency_bench_n:] if batch_size > 1 else []
+
+        done_count = 0
+        for ex in single_slice:
             full_profile = ex.user_profile_preferences or ex.active_preferences
             gen = method_runner.run_single(
                 example_id=ex.id,
@@ -320,16 +342,52 @@ def cmd_run_representation(args: argparse.Namespace) -> int:
                 user_prompt=ex.prompt,
                 relevant_preferences=ex.active_preferences,
                 full_profile_preferences=full_profile,
+                max_new_tokens=args.max_new_tokens,
                 extra_metadata={
                     "task_family": ex.task_family,
                     "is_ood_task_family": ex.is_ood_task_family,
                 },
             )
-            ev = evaluate_generation(ex, gen)
             generations.append(gen)
-            evaluations.append(ev)
-            if idx % 20 == 0 or idx == len(examples):
-                print(f"  {method}: {idx}/{len(examples)} completed", flush=True)
+            evaluations.append(evaluate_generation(ex, gen))
+            done_count += 1
+            if done_count % 20 == 0 or done_count == len(examples):
+                print(f"  {method}: {done_count}/{len(examples)} completed", flush=True)
+
+        if batched_slice:
+            # Group remaining examples by exact active_preferences tuple so steering hooks stay homogeneous.
+            groups: Dict[tuple, List[TaskExample]] = {}
+            for ex in batched_slice:
+                key = tuple(sorted(set(ex.active_preferences)))
+                groups.setdefault(key, []).append(ex)
+
+            for pref_tuple, grp in groups.items():
+                for start in range(0, len(grp), batch_size):
+                    chunk = grp[start : start + batch_size]
+                    batch_items = [
+                        {
+                            "example_id": ex.id,
+                            "user_prompt": ex.prompt,
+                            "full_profile_preferences": ex.user_profile_preferences or ex.active_preferences,
+                            "extra_metadata": {
+                                "task_family": ex.task_family,
+                                "is_ood_task_family": ex.is_ood_task_family,
+                            },
+                        }
+                        for ex in chunk
+                    ]
+                    chunk_gens = method_runner.run_homogeneous_batch(
+                        items=batch_items,
+                        method=method,
+                        relevant_preferences=list(pref_tuple),
+                        max_new_tokens=args.max_new_tokens,
+                    )
+                    for ex, gen in zip(chunk, chunk_gens):
+                        generations.append(gen)
+                        evaluations.append(evaluate_generation(ex, gen))
+                    done_count += len(chunk)
+                    if done_count % 20 < len(chunk) or done_count == len(examples):
+                        print(f"  {method}: {done_count}/{len(examples)} completed", flush=True)
 
     out_dir = Path(args.output_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
@@ -377,12 +435,17 @@ def cmd_run_e2e(args: argparse.Namespace) -> int:
     evaluations: List[EvaluationResult] = []
     traces: List[Dict[str, object]] = []
 
+    # Cache extraction results across the 5 methods since all methods observe the exact same utterances.
+    extraction_cache: Dict[str, tuple] = {}
+
     for method in methods:
         print(f"[run-e2e] Running method='{method}' across {len(scenarios)} scenarios...", flush=True)
         for s_idx, scenario in enumerate(scenarios, start=1):
             store = PreferenceStore()
             for turn in scenario.turns:
-                event, ext_tel = extractor.extract(turn.utterance)
+                if turn.utterance not in extraction_cache:
+                    extraction_cache[turn.utterance] = extractor.extract(turn.utterance)
+                event, ext_tel = extraction_cache[turn.utterance]
                 trace = store.process_turn(
                     user_id=turn.user_id,
                     session_index=turn.session_index,
@@ -574,6 +637,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_tune.add_argument("--apply-mode", default="decode_and_last_prompt")
     p_tune.add_argument("--hybrid-threshold", type=float, default=0.70)
     p_tune.add_argument("--max-new-tokens", type=int, default=256)
+    p_tune.add_argument("--batch-size", type=int, default=8)
     p_tune.add_argument("--seed", type=int, default=42)
     p_tune.add_argument("--mock", action="store_true")
     p_tune.set_defaults(func=cmd_tune_steering)
@@ -592,6 +656,8 @@ def build_parser() -> argparse.ArgumentParser:
     )
     p_rep.add_argument("--warmup-runs", type=int, default=1)
     p_rep.add_argument("--max-new-tokens", type=int, default=256)
+    p_rep.add_argument("--batch-size", type=int, default=8)
+    p_rep.add_argument("--latency-bench-n", type=int, default=12)
     p_rep.add_argument("--blind-sample-size", type=int, default=50)
     p_rep.add_argument("--seed", type=int, default=42)
     p_rep.add_argument("--mock", action="store_true")

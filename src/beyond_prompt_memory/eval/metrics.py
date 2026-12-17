@@ -133,8 +133,9 @@ def summarize_experiment(
             else:
                 seen_evals.append(ev)
 
-        warm_gens = [g for g in m_gens if not g.is_cold_start]
-        cold_gens = [g for g in m_gens if g.is_cold_start]
+        single_req_gens = [g for g in m_gens if not g.metadata.get("is_batched")]
+        warm_gens = [g for g in single_req_gens if not g.is_cold_start]
+        cold_gens = [g for g in single_req_gens if g.is_cold_start]
 
         def _latency_stats(gs: Sequence[GenerationResult]) -> Dict[str, float]:
             if not gs:
