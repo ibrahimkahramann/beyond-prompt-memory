@@ -51,6 +51,28 @@ To prevent conflating preference-detection errors with representation limits, th
 
 ---
 
+## Key Results (`Qwen/Qwen3-8B`, `bfloat16`, NVIDIA L4 24 GB)
+
+Full analysis, statistical tests, and failure cases are documented in **[paper/report.md](paper/report.md)**. An interactive multi-session replay viewer comparing all 5 methods on real `Qwen/Qwen3-8B` outputs is available in **[demo/index.html](demo/index.html)**.
+
+![Overall Joint Success Across Experimental Tracks](results/figures/fig1_overall_comparison.svg)
+
+| Method | Track 1 Single (`n=120`) Joint / Adh / Task | Track 1 Seen vs. OOD (`option_comparison`) | Track 1 Multi-Pref (`n=48`) Joint | Track 2 E2E Multi-Session (`n=90`) Joint | Track 1 Mean In / Out Tokens |
+|---|---:|---:|---:|---:|---:|
+| `baseline` | 0.367 / 0.517 / 0.825 | 0.378 / 0.333 (`-4.4 pp`) | 0.083 | 0.511 | 73.9 / 166.1 |
+| `full_profile` | 0.683 / 0.792 / **0.892** | 0.689 / 0.667 (`-2.2 pp`) | 0.333 | 0.833 | 146.5 / 100.8 |
+| `selective_text` | **0.800** / **0.942** / 0.858 | **0.822 / 0.733** (`-8.9 pp`) | **0.417** | 0.833 | 111.9 / 127.4 |
+| `steering` | 0.508 / 0.675 / 0.775 | 0.578 / 0.300 (`-27.8 pp`) | 0.083 | 0.767 | **73.9** / 132.7 |
+| `hybrid` | 0.625 / 0.775 / 0.792 | 0.722 / 0.333 (`-38.9 pp`) | 0.229 | **0.844** | 88.5 / 133.4 |
+
+**Main takeaways:**
+- **Activation steering transfers stylistic behaviors with zero prompt overhead:** Pure `steering` significantly beats `baseline` (`+14.2 pp` in Track 1, McNemar `p = 0.0095`; `+25.6 pp` in Track 2, `p = 5.65e-6`), led by `concise` (`+40.0 pp` at `97.5%` task correctness). Zero-coefficient control (`alpha = 0.0`) matches `baseline` token-for-token.
+- **Selective text memory remains strongest overall:** Pure `steering` trails `selective_text` (`-29.2 pp`, `p = 3.11e-8`) due to poor lexical steering (`expand_acronyms`: `0.400` vs. `0.750`), OOD degradation (`-27.8 pp` on held-out `option_comparison`), and severe additive multi-vector interference (`0.083` joint success).
+- **Hybrid steering + text matches selective text in end-to-end multi-session dialogues:** Automatically routing stylistic traits (`concise`, `structured`) to vectors and lexical traits (`expand_acronyms`) to text achieves `84.4%` vs. `83.3%` (`p = 1.0`) while saving `-18.3` input tokens/turn.
+- **End-to-end preference extraction (`Qwen/Qwen3-8B`):** `93.85%` accuracy (`0.765` macro-F1; `1.000` F1 on `none` and `one_shot`), with missed cancellations (`50%` recall) and over-generalized task-scoped rules (`16.7%` recall) driving an `8.46%` system false-persistence rate.
+
+---
+
 ## Target Behaviors (v1)
 
 | Preference | Deterministic Adherence Check | Degenerate Shortcut Guarded Against |
