@@ -72,10 +72,11 @@ def cmd_validate_dataset(args: argparse.Namespace) -> int:
     extraction = load_jsonl(data_dir / "extraction_pairs.jsonl", ContrastivePair)
     validation = load_jsonl(data_dir / "validation.jsonl", TaskExample)
     test_single = load_jsonl(data_dir / "test_single.jsonl", TaskExample)
-    test_multi_path = data_dir / "test_multi_pref.jsonl"
     test_all = list(test_single)
-    if test_multi_path.exists():
-        test_all.extend(load_jsonl(test_multi_path, TaskExample))
+    for extra_name in ("test_multi_pref.jsonl", "test_negative_controls.jsonl"):
+        extra_path = data_dir / extra_name
+        if extra_path.exists():
+            test_all.extend(load_jsonl(extra_path, TaskExample))
 
     report = validate_dataset_integrity(
         extraction_pairs=extraction,
