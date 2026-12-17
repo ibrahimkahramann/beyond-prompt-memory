@@ -1,1 +1,39 @@
+# Local private notes (never commit)
 /AALTO_2307_RESEARCH_BRIEF.md
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.eggs/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter / Colab
+.ipynb_checkpoints/
+
+# Model weights, vectors, and large run outputs
+artifacts/
+outputs/
+results/raw/
+*.pt
+*.pth
+*.safetensors
+*.bin
+.cache/
+huggingface_cache/
+
+# Environment and secrets
+.env
+.env.*
+*.key
+
+# OS
+.DS_Store
+Thumbs.db
