@@ -25,10 +25,15 @@
       <span>Beyond Prompt Memory</span>
     </a>
     <nav class="topbar-nav">
-      <a href="#ch-1">The Story</a>
-      <a href="#ch-5">Physics Sandbox</a>
-      <a href="#ch-6">Empirical Results</a>
-      <a class="repo-link" href="https://github.com/ibrahimkahramann/beyond-prompt-memory" target="_blank" rel="noopener">GitHub &amp; Full Paper &nearr;</a>
+      <a href="#ch-1" data-i18n="nav_story">The Story</a>
+      <a href="#ch-5" data-i18n="nav_sandbox">Physics Sandbox</a>
+      <a href="#ch-6" data-i18n="nav_results">Empirical Results</a>
+      <a class="repo-link" href="https://github.com/ibrahimkahramann/beyond-prompt-memory" target="_blank" rel="noopener" data-i18n="nav_repo">GitHub &amp; Full Paper &nearr;</a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en" type="button">EN</button>
+        <span>/</span>
+        <button class="lang-btn" data-lang="tr" type="button">TR</button>
+      </div>
     </nav>
   </header>
 
@@ -47,11 +52,11 @@
     <!-- CHAPTER 0: OPENING HERO -->
     <section id="ch-0" class="hero-chapter" data-chapter="0">
       <div class="hero-top">
-        <div class="chapter-num">An Interactive Visual Essay &bull; Qwen/Qwen3-8B</div>
-        <h1 class="serif-display hero-headline">
+        <div class="chapter-num" data-i18n="ch0_kicker">An Interactive Visual Essay &bull; Qwen/Qwen3-8B</div>
+        <h1 class="serif-display hero-headline" data-i18n-html="ch0_title">
           Beyond Prompt<br /><em>Memory.</em>
         </h1>
-        <p class="hero-deck">
+        <p class="hero-deck" data-i18n="ch0_deck">
           How can a language model remember your preferences across sessions—without repeating your instructions in every prompt? Scroll to travel inside a 36-layer neural network.
         </p>
       </div>
@@ -60,20 +65,20 @@
         <div class="hero-facts">
           <div class="hero-fact">
             <div class="big copper">+40 pp</div>
-            <div class="sub">Conciseness via Layer 22 vector, 0 prompt tokens</div>
+            <div class="sub" data-i18n="ch0_fact1">Conciseness via Layer 22 vector, 0 prompt tokens</div>
           </div>
           <div class="hero-fact">
             <div class="big">80.0%</div>
-            <div class="sub">Selective text baseline (strongest overall)</div>
+            <div class="sub" data-i18n="ch0_fact2">Selective text baseline (strongest overall)</div>
           </div>
           <div class="hero-fact">
             <div class="big">84.4%</div>
-            <div class="sub">Hybrid multi-session score (-18.3 tok/turn)</div>
+            <div class="sub" data-i18n="ch0_fact3">Hybrid multi-session score (-18.3 tok/turn)</div>
           </div>
         </div>
         <a href="#ch-1" class="scroll-cue">
           <span class="scroll-line"></span>
-          <span>Scroll to begin</span>
+          <span data-i18n="ch0_scroll">Scroll to begin</span>
         </a>
       </div>
     </section>
@@ -81,15 +86,15 @@
     <!-- CHAPTER 1: HOW AN LLM THINKS (SYNAPSES & SIGNALS) -->
     <section id="ch-1" class="story-beat" data-chapter="1">
       <div class="beat-column">
-        <div class="chapter-num">01 &bull; Inside the Model</div>
-        <h2 class="serif-display beat-title">Words dissolve into waves of numbers.</h2>
-        <p class="beat-body">
+        <div class="chapter-num" data-i18n="ch1_kicker">01 &bull; Inside the Model</div>
+        <h2 class="serif-display beat-title" data-i18n="ch1_title">Words dissolve into waves of numbers.</h2>
+        <p class="beat-body" data-i18n-html="ch1_p1">
           When you ask <strong>&ldquo;How does DNS work?&rdquo;</strong>, a language model never reads letters the way humans do. Each piece of text becomes a floating coordinate—a <strong>token vector</strong>—entering the front of the network.
         </p>
-        <p class="beat-body">
+        <p class="beat-body" data-i18n="ch1_p2">
           Watch the translucent prisms on the right fire signals across curved synaptic connections. Every firing neuron adds its small piece of meaning, passing a richer electrical pattern forward to the next column.
         </p>
-        <div class="beat-note">
+        <div class="beat-note" data-i18n="ch1_note">
           Think of an LLM as an optical prism made of billions of learned weights: your prompt enters as light, and each synaptic hop bends it closer to the right answer.
         </div>
       </div>
@@ -98,17 +103,17 @@
     <!-- CHAPTER 2: 36 LAYERS & THE RESIDUAL STREAM -->
     <section id="ch-2" class="story-beat" data-chapter="2">
       <div class="beat-column">
-        <div class="chapter-num">02 &bull; The Residual Stream</div>
-        <h2 class="serif-display beat-title">Thirty-six glass chambers of thought.</h2>
-        <p class="beat-body">
+        <div class="chapter-num" data-i18n="ch2_kicker">02 &bull; The Residual Stream</div>
+        <h2 class="serif-display beat-title" data-i18n="ch2_title">Thirty-six glass chambers of thought.</h2>
+        <p class="beat-body" data-i18n-html="ch2_p1">
           In <strong>Qwen/Qwen3-8B</strong>, your question travels through <strong>36 consecutive decoder layers</strong>. Running straight through all 36 glass plates is a shared river of information called the <strong>residual stream</strong>.
         </p>
-        <p class="beat-body">
+        <p class="beat-body" data-i18n-html="ch2_p2">
           Early layers decode grammar and vocabulary. Middle layers (around Layers 16–24) shape <em>how</em> the answer is structured—concise or detailed, prose or bullet points. Final layers crystallize the exact next word.
         </p>
         <div class="formula-inline">
           <span>h<sub>l+1</sub> = h<sub>l</sub> + Layer<sub>l</sub>(h<sub>l</sub>)</span>
-          <span class="tag">36 layers &bull; 4,096 dims</span>
+          <span class="tag" data-i18n="ch2_tag">36 layers &bull; 4,096 dims</span>
         </div>
       </div>
     </section>
@@ -116,15 +121,15 @@
     <!-- CHAPTER 3: THE PROBLEM WITH PROMPT MEMORY -->
     <section id="ch-3" class="story-beat" data-chapter="3">
       <div class="beat-column">
-        <div class="chapter-num cobalt">03 &bull; The Status Quo</div>
-        <h2 class="serif-display beat-title">Today, assistants simply repeat themselves.</h2>
-        <p class="beat-body">
+        <div class="chapter-num cobalt" data-i18n="ch3_kicker">03 &bull; The Status Quo</div>
+        <h2 class="serif-display beat-title" data-i18n="ch3_title">Today, assistants simply repeat themselves.</h2>
+        <p class="beat-body" data-i18n-html="ch3_p1">
           Suppose you tell an assistant: <em>&ldquo;From now on, be concise, use bullet points, and expand technical acronyms.&rdquo;</em> In a brand-new session, the model has forgotten everything.
         </p>
-        <p class="beat-body">
+        <p class="beat-body" data-i18n-html="ch3_p2">
           To fake memory, traditional systems pile heavy <strong>blue prompt tokens</strong> in front of Layer 0 on every single request. Every rule must be re-read across all 36 layers—and irrelevant rules in a full profile can actively collide with each other.
         </p>
-        <div class="beat-note cobalt">
+        <div class="beat-note cobalt" data-i18n-html="ch3_note">
           In our experiment, injecting a full user profile dropped acronym-expansion accuracy from <strong>75% down to 40%</strong> because the stored &ldquo;be concise&rdquo; rule fought against spelling acronyms out.
         </div>
       </div>
@@ -133,17 +138,17 @@
     <!-- CHAPTER 4: CONTRASTIVE EXTRACTION (TWO MINDS SUBTRACTED) -->
     <section id="ch-4" class="story-beat" data-chapter="4">
       <div class="beat-column">
-        <div class="chapter-num">04 &bull; Our Approach</div>
-        <h2 class="serif-display beat-title">Isolating a pure direction of style.</h2>
-        <p class="beat-body">
+        <div class="chapter-num" data-i18n="ch4_kicker">04 &bull; Our Approach</div>
+        <h2 class="serif-display beat-title" data-i18n="ch4_title">Isolating a pure direction of style.</h2>
+        <p class="beat-body" data-i18n="ch4_p1">
           What if we could capture a preference as a single geometric arrow inside the model—without modifying weights or repeating prompt text?
         </p>
-        <p class="beat-body">
+        <p class="beat-body" data-i18n-html="ch4_p2">
           We run <strong>108 paired questions</strong> through Qwen3-8B twice: the upper blue stream <em>with</em> the preference instruction, and the lower grey stream <em>without</em> it. Subtracting the two thoughts cancels out the topic and leaves one <strong>copper direction vector</strong>.
         </p>
         <div class="formula-inline">
           <span>v<sub>layer</sub> = mean( h<sub>with</sub> &minus; h<sub>without</sub> )</span>
-          <span class="tag">108 paired tasks</span>
+          <span class="tag" data-i18n="ch4_tag">108 paired tasks</span>
         </div>
         <button id="btn-subtract" class="action-link" type="button">
           <span>Simulate Subtraction (h<sub>with</sub> &minus; h<sub>without</sub>)</span>
@@ -154,7 +159,7 @@
     <!-- CHAPTER 5: FULL-STAGE INTERACTIVE 3D VECTOR-FIELD PHYSICS SANDBOX -->
     <section id="ch-5" class="sandbox-chapter" data-chapter="5">
       <div class="sandbox-top">
-        <div class="chapter-num">05 &bull; Interactive 3D Physics Simulation</div>
+        <div class="chapter-num" data-i18n="ch5_kicker">05 &bull; Interactive 3D Physics Simulation</div>
         <h2 id="sandbox-title" class="serif-display beat-title">Bend the stream at Layer 22.</h2>
         <p id="sandbox-narration" class="beat-body" style="margin-bottom:10px">
           Now send <strong>zero preference text</strong>. Slide the steering strength <code>&alpha;</code> below to watch the 3D force field physically deflect activations—paired with real Qwen3-8B validation scores.
@@ -163,15 +168,15 @@
         <div class="sandbox-readout">
           <div class="s-metric">
             <div id="sb-joint" class="v accent">91.7%</div>
-            <div class="k">Joint Success</div>
+            <div class="k" data-i18n="sb_joint_lbl">Joint Success</div>
           </div>
           <div class="s-metric">
             <div id="sb-task" class="v">100%</div>
-            <div class="k">Fact Accuracy</div>
+            <div class="k" data-i18n="sb_task_lbl">Fact Accuracy</div>
           </div>
           <div class="s-metric">
             <div id="sb-tokens" class="v">+0</div>
-            <div class="k">Extra Tokens</div>
+            <div class="k" data-i18n="sb_tok_lbl">Extra Tokens</div>
           </div>
         </div>
 
@@ -181,10 +186,10 @@
       <!-- Borderless Floating Frosted-Glass Physics Control Bar -->
       <div class="physics-dock">
         <div class="pref-seg" role="tablist" aria-label="Choose steering behavior">
-          <button class="pref-btn active" data-pref="concise">Concise &middot; L22</button>
-          <button class="pref-btn" data-pref="structured">Structured &middot; L24</button>
-          <button class="pref-btn" data-pref="expand_acronyms">Acronyms &middot; L20</button>
-          <button class="pref-btn" data-pref="combine">Combine &middot; L22+L24</button>
+          <button class="pref-btn active" data-pref="concise" data-i18n="pref_concise">Concise &middot; L22</button>
+          <button class="pref-btn" data-pref="structured" data-i18n="pref_structured">Structured &middot; L24</button>
+          <button class="pref-btn" data-pref="expand_acronyms" data-i18n="pref_acronyms">Acronyms &middot; L20</button>
+          <button class="pref-btn" data-pref="combine" data-i18n="pref_combine">Combine &middot; L22+L24</button>
         </div>
 
         <div class="alpha-control">
@@ -197,26 +202,26 @@
     <!-- CHAPTER 6: HONEST EMPIRICAL FINDINGS & BORDERLESS REAL REPLAY -->
     <section id="ch-6" class="editorial-chapter" data-chapter="6">
       <div class="editorial-header">
-        <div class="chapter-num">06 &bull; Empirical Reality</div>
-        <h2 class="serif-display beat-title">Where vectors shine—and where text still wins.</h2>
-        <p class="beat-body" style="margin-bottom:0">
+        <div class="chapter-num" data-i18n="ch6_kicker">06 &bull; Empirical Reality</div>
+        <h2 class="serif-display beat-title" data-i18n="ch6_title">Where vectors shine—and where text still wins.</h2>
+        <p class="beat-body" style="margin-bottom:0" data-i18n-html="ch6_deck">
           Across <strong>1,350+ controlled generations</strong> on one NVIDIA L4 GPU, we benchmarked five methods on the exact same model and decoding rules. No cherry-picking: every gain, OOD cliff, and vector collision is reported below.
         </p>
       </div>
 
       <div class="editorial-tabs" role="tablist">
-        <button class="ed-tab active" data-ed-view="single">Single Preference (n=120)</button>
-        <button class="ed-tab" data-ed-view="concise">Concise Style (n=40)</button>
-        <button class="ed-tab" data-ed-view="ood">Unseen Task OOD (n=30)</button>
-        <button class="ed-tab" data-ed-view="multi">Multi-Preference (n=48)</button>
-        <button class="ed-tab" data-ed-view="e2e">End-to-End Multi-Session (n=90)</button>
+        <button class="ed-tab active" data-ed-view="single" data-i18n="tab_single">Single Preference (n=120)</button>
+        <button class="ed-tab" data-ed-view="concise" data-i18n="tab_concise">Concise Style (n=40)</button>
+        <button class="ed-tab" data-ed-view="ood" data-i18n="tab_ood">Unseen Task OOD (n=30)</button>
+        <button class="ed-tab" data-ed-view="multi" data-i18n="tab_multi">Multi-Preference (n=48)</button>
+        <button class="ed-tab" data-ed-view="e2e" data-i18n="tab_e2e">End-to-End Multi-Session (n=90)</button>
       </div>
 
       <p id="ed-caption" class="ed-caption"></p>
       <div id="ed-bars" class="ed-bars"></div>
 
       <details class="ed-expand">
-        <summary>Statistical significance (95% bootstrap CIs &amp; exact McNemar p-values)</summary>
+        <summary data-i18n="stats_summary">Statistical significance (95% bootstrap CIs &amp; exact McNemar p-values)</summary>
         <div class="ed-expand-body">
           <div class="ed-mono">Track 1 Single-Preference (n=120, paired on identical prompts):
   Steering vs. Baseline       : +14.2 pp   95% CI [+4.2, +23.4]   McNemar p = 0.0095
@@ -231,23 +236,23 @@ Track 2 End-to-End Multi-Session (n=90 task turns across 36 scenarios):
 
       <div class="takeaway-strip">
         <div class="takeaway-col">
-          <h3>Style steers; vocabulary resists.</h3>
-          <p>Conciseness jumps <strong>+40 pp</strong> via Layer 22 with 97.5% factual accuracy, while expanding arbitrary acronyms falls below baseline—because lexical facts cannot ride a single global arrow.</p>
+          <h3 data-i18n="tk1_title">Style steers; vocabulary resists.</h3>
+          <p data-i18n-html="tk1_body">Conciseness jumps <strong>+40 pp</strong> via Layer 22 with 97.5% factual accuracy, while expanding arbitrary acronyms falls below baseline—because lexical facts cannot ride a single global arrow.</p>
         </div>
         <div class="takeaway-col">
-          <h3>Two vectors collide in flight.</h3>
-          <p>Adding Concise (L22) and Structured (L24) simultaneously creates destructive interference: joint success collapses to <strong>8.3%</strong> and task accuracy drops from 75% to 54%.</p>
+          <h3 data-i18n="tk2_title">Two vectors collide in flight.</h3>
+          <p data-i18n-html="tk2_body">Adding Concise (L22) and Structured (L24) simultaneously creates destructive interference: joint success collapses to <strong>8.3%</strong> and task accuracy drops from 75% to 54%.</p>
         </div>
         <div class="takeaway-col">
-          <h3>Hybrid closes the multi-session gap.</h3>
-          <p>Routing style to vectors and lexical rules to text matches selective text memory in end-to-end dialogues (<strong>84.4% vs 83.3%</strong>) while saving 18.3 input tokens per turn.</p>
+          <h3 data-i18n="tk3_title">Hybrid closes the multi-session gap.</h3>
+          <p data-i18n-html="tk3_body">Routing style to vectors and lexical rules to text matches selective text memory in end-to-end dialogues (<strong>84.4% vs 83.3%</strong>) while saving 18.3 input tokens per turn.</p>
         </div>
       </div>
 
       <!-- Borderless Real Qwen3-8B Multi-Session Replay -->
       <div class="replay-head">
         <div>
-          <div class="chapter-num" style="margin-bottom:10px">Real Model Transcripts &bull; Qwen/Qwen3-8B</div>
+          <div class="chapter-num" style="margin-bottom:10px" data-i18n="replay_kicker">Real Model Transcripts &bull; Qwen/Qwen3-8B</div>
           <div id="replay-scenario-tabs" class="scenario-tabs" role="tablist" aria-label="Choose multi-session scenario"></div>
         </div>
         <div id="replay-sessions" class="session-rail"></div>
@@ -257,21 +262,21 @@ Track 2 End-to-End Multi-Session (n=90 task turns across 36 scenarios):
       <div id="replay-compare" class="split-compare"></div>
 
       <details class="ed-expand" style="margin-top:28px">
-        <summary>Inspect the remaining 3 methods &amp; full extraction trace</summary>
+        <summary data-i18n="replay_extra_sum">Inspect the remaining 3 methods &amp; full extraction trace</summary>
         <div id="replay-extra" class="ed-expand-body"></div>
       </details>
 
       <!-- Closing Editorial Footer -->
       <footer class="closing">
         <div>
-          <h2 class="serif-display">Want the full math, code &amp; dataset?</h2>
-          <p>
+          <h2 class="serif-display" data-i18n="close_title">Want the full math, code &amp; dataset?</h2>
+          <p data-i18n="close_body">
             Every contrastive vector script, 180-example leakage-free benchmark, Colab GPU notebook, and the 6-page research paper are open source on GitHub.
           </p>
         </div>
         <div class="closing-links">
-          <a class="action-link" href="https://github.com/ibrahimkahramann/beyond-prompt-memory/blob/main/paper/report.md" target="_blank" rel="noopener">Read 6-Page Paper &nearr;</a>
-          <a class="action-link subtle" href="https://github.com/ibrahimkahramann/beyond-prompt-memory" target="_blank" rel="noopener">Explore Repository</a>
+          <a class="action-link" href="https://github.com/ibrahimkahramann/beyond-prompt-memory/blob/main/paper/report.md" target="_blank" rel="noopener" data-i18n="close_paper">Read 6-Page Paper &nearr;</a>
+          <a class="action-link subtle" href="https://github.com/ibrahimkahramann/beyond-prompt-memory" target="_blank" rel="noopener" data-i18n="close_repo">Explore Repository</a>
         </div>
       </footer>
     </section>

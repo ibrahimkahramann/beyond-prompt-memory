@@ -1,4 +1,339 @@
-/* Cinematic Scrollytelling Controller — Motion Choreography + 3D Physics Sandbox + Real Qwen3-8B Data */
+/* Cinematic Scrollytelling Controller — Motion Choreography + 3D Physics Sandbox + EN/TR i18n */
+
+const I18N = {
+  en: {
+    page_title: "Beyond Prompt Memory — A Visual Story of Activation Steering",
+    nav_story: "The Story",
+    nav_sandbox: "Physics Sandbox",
+    nav_results: "Empirical Results",
+    nav_repo: "GitHub & Full Paper ↗",
+    ch0_kicker: "An Interactive Visual Essay • Qwen/Qwen3-8B",
+    ch0_title: "Beyond Prompt<br /><em>Memory.</em>",
+    ch0_deck:
+      "How can a language model remember your preferences across sessions—without repeating your instructions in every prompt? Scroll to travel inside a 36-layer neural network.",
+    ch0_fact1: "Conciseness via Layer 22 vector, 0 prompt tokens",
+    ch0_fact2: "Selective text baseline (strongest overall)",
+    ch0_fact3: "Hybrid multi-session score (-18.3 tok/turn)",
+    ch0_scroll: "Scroll to begin",
+    ch1_kicker: "01 • Inside the Model",
+    ch1_title: "Words dissolve into waves of numbers.",
+    ch1_p1:
+      "When you ask <strong>&ldquo;How does DNS work?&rdquo;</strong>, a language model never reads letters the way humans do. Each piece of text becomes a floating coordinate—a <strong>token vector</strong>—entering the front of the network.",
+    ch1_p2:
+      "Watch the translucent prisms on the right fire signals across curved synaptic connections. Every firing neuron adds its small piece of meaning, passing a richer electrical pattern forward to the next column.",
+    ch1_note:
+      "Think of an LLM as an optical prism made of billions of learned weights: your prompt enters as light, and each synaptic hop bends it closer to the right answer.",
+    ch2_kicker: "02 • The Residual Stream",
+    ch2_title: "Thirty-six glass chambers of thought.",
+    ch2_p1:
+      "In <strong>Qwen/Qwen3-8B</strong>, your question travels through <strong>36 consecutive decoder layers</strong>. Running straight through all 36 glass plates is a shared river of information called the <strong>residual stream</strong>.",
+    ch2_p2:
+      "Early layers decode grammar and vocabulary. Middle layers (around Layers 16–24) shape <em>how</em> the answer is structured—concise or detailed, prose or bullet points. Final layers crystallize the exact next word.",
+    ch2_tag: "36 layers • 4,096 dims",
+    ch3_kicker: "03 • The Status Quo",
+    ch3_title: "Today, assistants simply repeat themselves.",
+    ch3_p1:
+      "Suppose you tell an assistant: <em>&ldquo;From now on, be concise, use bullet points, and expand technical acronyms.&rdquo;</em> In a brand-new session, the model has forgotten everything.",
+    ch3_p2:
+      "To fake memory, traditional systems pile heavy <strong>blue prompt tokens</strong> in front of Layer 0 on every single request. Every rule must be re-read across all 36 layers—and irrelevant rules in a full profile can actively collide with each other.",
+    ch3_note:
+      "In our experiment, injecting a full user profile dropped acronym-expansion accuracy from <strong>75% down to 40%</strong> because the stored &ldquo;be concise&rdquo; rule fought against spelling acronyms out.",
+    ch4_kicker: "04 • Our Approach",
+    ch4_title: "Isolating a pure direction of style.",
+    ch4_p1:
+      "What if we could capture a preference as a single geometric arrow inside the model—without modifying weights or repeating prompt text?",
+    ch4_p2:
+      "We run <strong>108 paired questions</strong> through Qwen3-8B twice: the upper blue stream <em>with</em> the preference instruction, and the lower grey stream <em>without</em> it. Subtracting the two thoughts cancels out the topic and leaves one <strong>copper direction vector</strong>.",
+    ch4_tag: "108 paired tasks",
+    btn_sub_on: "<span>Simulate Subtraction (h<sub>with</sub> &minus; h<sub>without</sub>)</span>",
+    btn_sub_off: "<span>Reset Dual Streams (h<sub>with</sub> &amp; h<sub>without</sub>)</span>",
+    ch5_kicker: "05 • Interactive 3D Physics Simulation",
+    sb_joint_lbl: "Joint Success",
+    sb_task_lbl: "Fact Accuracy",
+    sb_tok_lbl: "Extra Tokens",
+    sb_zero_title: "Zero-alpha identity control.",
+    sb_zero_narration:
+      "Zero-coefficient control (α = 0.00): steering hooks execute an exact no-op—matching Baseline token-for-token with flat, unbent streamlines.",
+    pref_concise: "Concise · L22",
+    pref_structured: "Structured · L24",
+    pref_acronyms: "Acronyms · L20",
+    pref_combine: "Combine · L22+L24",
+    ch6_kicker: "06 • Empirical Reality",
+    ch6_title: "Where vectors shine—and where text still wins.",
+    ch6_deck:
+      "Across <strong>1,350+ controlled generations</strong> on one NVIDIA L4 GPU, we benchmarked five methods on the exact same model and decoding rules. No cherry-picking: every gain, OOD cliff, and vector collision is reported below.",
+    tab_single: "Single Preference (n=120)",
+    tab_concise: "Concise Style (n=40)",
+    tab_ood: "Unseen Task OOD (n=30)",
+    tab_multi: "Multi-Preference (n=48)",
+    tab_e2e: "End-to-End Multi-Session (n=90)",
+    stats_summary: "Statistical significance (95% bootstrap CIs & exact McNemar p-values)",
+    tk1_title: "Style steers; vocabulary resists.",
+    tk1_body:
+      "Conciseness jumps <strong>+40 pp</strong> via Layer 22 with 97.5% factual accuracy, while expanding arbitrary acronyms falls below baseline—because lexical facts cannot ride a single global arrow.",
+    tk2_title: "Two vectors collide in flight.",
+    tk2_body:
+      "Adding Concise (L22) and Structured (L24) simultaneously creates destructive interference: joint success collapses to <strong>8.3%</strong> and task accuracy drops from 75% to 54%.",
+    tk3_title: "Hybrid closes the multi-session gap.",
+    tk3_body:
+      "Routing style to vectors and lexical rules to text matches selective text memory in end-to-end dialogues (<strong>84.4% vs 83.3%</strong>) while saving 18.3 input tokens per turn.",
+    replay_kicker: "Real Model Transcripts • Qwen/Qwen3-8B",
+    replay_extra_sum: "Inspect the remaining 3 methods & full extraction trace",
+    close_title: "Want the full math, code & dataset?",
+    close_body:
+      "Every contrastive vector script, 180-example leakage-free benchmark, Colab GPU notebook, and the 6-page research paper are open source on GitHub.",
+    close_paper: "Read 6-Page Paper ↗",
+    close_repo: "Explore Repository",
+    layer_word: "Layer",
+    session_word: "Session",
+    extractor_lbl: "LLM Extractor:",
+    stored_lbl: "Stored Profile:",
+    active_lbl: "Active This Turn:",
+    suppressed_lbl: "One-Shot Suppressed:",
+    empty_word: "empty",
+    none_word: "none",
+    state_only_msg: (nextIdx) =>
+      `This session updates the user's memory state only. Select <strong>S${nextIdx}</strong> above to compare how the model answers in a fresh session with zero conversation history.`,
+    verdict_pass: "PASS",
+    verdict_isolated: "0 LEAK · ISOLATED",
+    verdict_fail: "FAIL",
+    mech_none: "No preference applied",
+    mech_vec: "Vector",
+    mech_prompt: "Prompt",
+    words_unit: "words",
+    in_tok: "in",
+    user_a: "User A",
+    methods: {
+      baseline: "Baseline",
+      full_profile: "Full Profile",
+      selective_text: "Selective Text",
+      steering: "Steering",
+      hybrid: "Hybrid",
+    },
+    scenarios: {
+      ms_A_persist_concise_01: "Persistence & OOD",
+      ms_B_override_expand_acronyms_01: "One-Shot Exception",
+      ms_C_cancel_structured_01: "Cancellation",
+      ms_E_isolation_expand_acronyms_01: "Cross-User Isolation",
+    },
+    edCaptions: {
+      single:
+        "Track 1 Single-Preference (n = 120): Pure Steering significantly beats Baseline (+14.2 pp, p = 0.0095) with zero extra prompt tokens, while Selective Text leads overall at 80.0%.",
+      concise:
+        "Stylistic Behavior — Concise (n = 40): Activation steering delivers a +40.0 pp jump over Baseline (25% -> 65%) while preserving 97.5% factual accuracy.",
+      ood:
+        "Held-Out Unseen Task Family — Option Comparison (n = 30): Never seen during vector extraction or validation. Steering drops -27.8 pp out-of-distribution; Selective Text holds at 73.3%.",
+      multi:
+        "Multi-Preference Composition (n = 48): Summing 2–3 vectors creates severe interference (8.3% joint, 54.2% task accuracy). Selective Text remains most resilient at 41.7% (89.6% task).",
+      e2e:
+        "Track 2 End-to-End Multi-Session (36 Scenarios, n = 90 Task Turns): With natural-language preference extraction, Hybrid (84.4%) matches Selective Text (83.3%, p = 1.0) while saving -18.3 input tokens per turn.",
+    },
+    sandbox: {
+      concise: {
+        title: "Bend the stream at Layer 22.",
+        narration:
+          "Zero prompt text. At Layer 22, the copper force field draws streamlines cleanly inward—jumping conciseness to 91.7% validation success at 100% factual accuracy.",
+        sampleAtZero:
+          'Baseline (α=0.0): "DNS stands for Domain Name System, and it plays a crucial role in computer networking by translating human-readable domain names..." (125+ words, exceeds limit)',
+        sampleAtSteer:
+          'Steered @ L22 (α=1.5): "Domain Name System (DNS) maps hostnames to IP addresses via hierarchical resolvers and caches records using TTL." (19 words, 100% facts kept)',
+      },
+      structured: {
+        title: "Partition the stream at Layer 24.",
+        narration:
+          "At Layer 24, the force field partitions the residual stream into three crisp parallel bands—eliciting structured bullet formatting (83.3% validation joint success) without prompting.",
+        sampleAtZero:
+          "Baseline (α=0.0): Unprompted prose or inconsistent headings without guaranteed bullet structure.",
+        sampleAtSteer:
+          "Steered @ L24 (α=1.0):\n- Reuses open sockets to cut handshake latency\n- Caps concurrent load to prevent DB exhaustion\n- Recycles idle connections safely.",
+      },
+      expand_acronyms: {
+        title: "Weak lexical drift at Layer 20.",
+        narration:
+          "Notice the disorganized field arrows: expanding arbitrary domain acronyms (MVCC, FPGA, DNS) requires lexical recall, not a global style shift—capping validation at 50.0%.",
+        sampleAtZero:
+          "Baseline (α=0.0): Naturally expands common acronyms ~57% of the time, but misses specialized acronyms.",
+        sampleAtSteer:
+          "Steered @ L20 (α=1.5): Peaks at 50.0% adherence (100% task accuracy)—so our Hybrid router automatically keeps acronym expansion in text.",
+      },
+      combine: {
+        title: "Collision across Layers 22 & 24.",
+        narration:
+          "Destructive multi-vector interference: activating Layer 22 (Concise) and Layer 24 (Structured) simultaneously twists streamlines into turbulence—collapsing multi-preference accuracy to 8.3%.",
+        sampleAtZero:
+          "Baseline (α=0.0): 8.3% multi-preference joint success, 75.0% factual task accuracy.",
+        sampleAtSteer:
+          'Real Failure (mp_cs_qa_01): Emits 10 telegram bullets ("- faster deployments: pre-built, tested servers..."), hits 85/75 words, drops required fact "no_drift" (54.2% task accuracy).',
+      },
+    },
+  },
+  tr: {
+    page_title: "Beyond Prompt Memory — Aktivasyon Yönlendirmenin Görsel Hikâyesi",
+    nav_story: "Hikâye",
+    nav_sandbox: "Fizik Simülasyonu",
+    nav_results: "Deney Sonuçları",
+    nav_repo: "GitHub & Makale ↗",
+    ch0_kicker: "İnteraktif Görsel Makale • Qwen/Qwen3-8B",
+    ch0_title: "Beyond Prompt<br /><em>Memory.</em>",
+    ch0_deck:
+      "Bir dil modeli tercihlerinizi her sohbette metin olarak tekrar etmeden yeni oturumlarda nasıl hatırlayabilir? 36 katmanlı bir sinir ağının içine girmek için aşağı kaydırın.",
+    ch0_fact1: "Katman 22 vektörüyle kısalık artışı, 0 ek prompt tokenı",
+    ch0_fact2: "Seçici metin belleği (genelde en güçlü referans)",
+    ch0_fact3: "Hibrit çok oturumlu başarı (-18.3 girdi tokenı/tur)",
+    ch0_scroll: "Başlamak için kaydırın",
+    ch1_kicker: "01 • Modelin İçinde",
+    ch1_title: "Kelimeler sayı dalgalarına dönüşür.",
+    ch1_p1:
+      "Modele <strong>&ldquo;DNS nasıl çalışır?&rdquo;</strong> diye sorduğunuzda, bir dil modeli harfleri insanlar gibi okumaz. Her metin parçası, ağın girişinden içeri süzülen bir koordinata—bir <strong>token vektörüne</strong>—dönüşür.",
+    ch1_p2:
+      "Sağdaki yarı saydam cam prizmaların eğrisel sinaptik bağlar üzerinden nasıl sinyal ateşlediğini izleyin. Ateşlenen her nöron anlama kendi küçük katkısını ekleyerek daha zengin bir elektriksel örüntüyü bir sonraki sütuna aktarır.",
+    ch1_note:
+      "Bir LLM'i milyarlarca öğrenilmiş ağırlıktan oluşan optik bir prizma gibi düşünün: sorunuz ışık olarak girer ve her sinaptik sıçrama onu doğru cevaba doğru büker.",
+    ch2_kicker: "02 • Artık Akış (Residual Stream)",
+    ch2_title: "Otuz altı cam düşünce odası.",
+    ch2_p1:
+      "<strong>Qwen/Qwen3-8B</strong> içinde sorunuz <strong>36 ardışık çözücü katmandan</strong> geçer. Bu 36 cam plakanın tam ortasından akan ortak bilgi nehrine <strong>artık akış (residual stream)</strong> denir.",
+    ch2_p2:
+      "İlk katmanlar dilbilgisini ve kelimeleri çözer. Orta katmanlar (Katman 16–24 civarı) yanıtın <em>nasıl</em> kurulacağını—kısa mı ayrıntılı mı, düz yazı mı madde listesi mi olacağını—şekillendirir. Son katmanlar ise tam olarak üretilecek kelimeyi netleştirir.",
+    ch2_tag: "36 katman • 4.096 boyut",
+    ch3_kicker: "03 • Mevcut Yaklaşım",
+    ch3_title: "Bugün asistanlar sadece kendilerini tekrar ediyor.",
+    ch3_p1:
+      "Bir asistana <em>&ldquo;Bundan sonra kısa yaz, madde listesi kullan ve teknik kısaltmaları aç&rdquo;</em> dediğinizi düşünün. Yeni bir oturum açıldığında model her şeyi unutmuştur.",
+    ch3_p2:
+      "Hafıza illüzyonu yaratmak için geleneksel sistemler her istekte Katman 0'ın önüne ağır <strong>mavi prompt tokenları</strong> yığar. Her kural 36 katmandan baştan okunur—üstelik tam profildeki ilgisiz kurallar birbiriyle çakışabilir.",
+    ch3_note:
+      "Deneyimizde tam kullanıcı profilini her seferinde prompt'a eklemek, kısaltma açma başarısını <strong>%75'ten %40'a düşürdü</strong>; çünkü profildeki &ldquo;kısa yaz&rdquo; kuralı kısaltmaları açma kuralıyla çelişti.",
+    ch4_kicker: "04 • Yöntemimiz",
+    ch4_title: "Saf bir üslup yönünü ayrıştırmak.",
+    ch4_p1:
+      "Peki bir kullanıcı tercihini, model ağırlıklarını güncellemeden ve prompt metnini tekrarlamadan, modelin içinde tek bir geometrik ok olarak yakalayabilsek?",
+    ch4_p2:
+      "<strong>108 eşleştirilmiş soruyu</strong> Qwen3-8B'den iki kez geçiriyoruz: üstteki mavi akış tercih talimatıyla, alttaki gri akış talimatsız. İki düşünceyi birbirinden çıkardığımızda konu içeriği sadeleşir ve geriye tek bir <strong>bakır yön vektörü</strong> kalır.",
+    ch4_tag: "108 eşleştirilmiş görev",
+    btn_sub_on: "<span>Çıkarma İşlemini Simüle Et (h<sub>talimatlı</sub> &minus; h<sub>bazal</sub>)</span>",
+    btn_sub_off: "<span>Çift Akışı Sıfırla (h<sub>talimatlı</sub> &amp; h<sub>bazal</sub>)</span>",
+    ch5_kicker: "05 • İnteraktif 3B Fizik Simülasyonu",
+    sb_joint_lbl: "Birleşik Başarı",
+    sb_task_lbl: "Bilgi Doğruluğu",
+    sb_tok_lbl: "Ek Girdi Tokenı",
+    sb_zero_title: "Sıfır katsayı (α = 0) özdeşlik kontrolü.",
+    sb_zero_narration:
+      "Sıfır katsayı kontrolü (α = 0.00): yönlendirme kancası hiçbir değişiklik yapmaz; düz akış çizgileriyle Temel Model (Baseline) ile birebir aynı çıktıyı üretir.",
+    pref_concise: "Kısa Anlatım · L22",
+    pref_structured: "Madde Listesi · L24",
+    pref_acronyms: "Kısaltma Açma · L20",
+    pref_combine: "Birleştir · L22+L24",
+    ch6_kicker: "06 • Ampirik Gerçeklik",
+    ch6_title: "Vektörlerin parladığı ve metnin hâlâ kazandığı yerler.",
+    ch6_deck:
+      "Tek bir NVIDIA L4 GPU üzerinde <strong>1.350+ kontrollü üretimle</strong> beş yaklaşımı aynı model ve aynı decoding ayarlarıyla kıyasladık. Seçmece örnek yok: her kazanç, OOD düşüşü ve vektör çakışması aşağıda.",
+    tab_single: "Tek Tercih (n=120)",
+    tab_concise: "Kısa Anlatım (n=40)",
+    tab_ood: "Görülmeyen Görev OOD (n=30)",
+    tab_multi: "Çoklu Tercih (n=48)",
+    tab_e2e: "Uçtan Uca Çok Oturumlu (n=90)",
+    stats_summary: "İstatistiksel anlamlılık (%95 bootstrap güven aralıkları & kesin McNemar p-değerleri)",
+    tk1_title: "Üslup yönlenir; sözlük bilgisi direnir.",
+    tk1_body:
+      "Kısa anlatım Katman 22 vektörüyle %97,5 doğrulukla <strong>+40 puan</strong> sıçrarken, rastgele teknik kısaltmaları açmak temel modelin altında kalır—çünkü sözlüksel hafıza tek bir doğrusal oka sığmaz.",
+    tk2_title: "İki vektör havada çakışır.",
+    tk2_body:
+      "Kısa Anlatım (L22) ve Madde Listesi (L24) vektörlerini aynı anda toplamak yıkıcı girişim yaratır: birleşik başarı <strong>%8,3'e</strong>, bilgi doğruluğu ise %75'ten %54'e çöker.",
+    tk3_title: "Hibrit çok oturumlu açığı kapatır.",
+    tk3_body:
+      "Biçimsel tercihleri vektöre, sözlüksel kuralları metne yönlendiren hibrit yaklaşım uçtan uca diyaloglarda seçici metinle başa baş kalır (<strong>%84,4 vs %83,3</strong>) ve tur başına 18,3 token tasarruf eder.",
+    replay_kicker: "Gerçek Model Çıktıları • Qwen/Qwen3-8B (İngilizce Deney Verisi)",
+    replay_extra_sum: "Kalan 3 yöntemi ve tam çıkarım izini incele",
+    close_title: "Tüm matematik, kod ve veri seti mi lazım?",
+    close_body:
+      "Tüm kontrastif vektör kodları, sızıntısız 180 soruluk deney seti, Colab GPU notebook'u ve 6 sayfalık araştırma raporu GitHub'da açık kaynak olarak yayında.",
+    close_paper: "6 Sayfalık Raporu Oku ↗",
+    close_repo: "GitHub Deposuna Git",
+    layer_word: "Katman",
+    session_word: "Oturum",
+    extractor_lbl: "LLM Çıkarıcı:",
+    stored_lbl: "Kayıtlı Profil:",
+    active_lbl: "Bu Turda Aktif:",
+    suppressed_lbl: "Tek Seferlik Bastırılan:",
+    empty_word: "boş",
+    none_word: "yok",
+    state_only_msg: (nextIdx) =>
+      `Bu oturum yalnızca kullanıcının bellek durumunu günceller. Önceki sohbet geçmişi olmadan yeni bir oturumda modelin nasıl yanıt verdiğini görmek için yukarıdan <strong>S${nextIdx}</strong> seçin.`,
+    verdict_pass: "BAŞARILI",
+    verdict_isolated: "0 SIZINTI · İZOLE",
+    verdict_fail: "BAŞARISIZ",
+    mech_none: "Tercih uygulanmadı",
+    mech_vec: "Vektör",
+    mech_prompt: "Metin",
+    words_unit: "kelime",
+    in_tok: "girdi",
+    user_a: "Kullanıcı A",
+    methods: {
+      baseline: "Temel",
+      full_profile: "Tam Profil",
+      selective_text: "Seçici Metin",
+      steering: "Yönlendirme",
+      hybrid: "Hibrit",
+    },
+    scenarios: {
+      ms_A_persist_concise_01: "Kalıcılık & OOD",
+      ms_B_override_expand_acronyms_01: "Tek Seferlik İstisna",
+      ms_C_cancel_structured_01: "Tercih İptali",
+      ms_E_isolation_expand_acronyms_01: "Kullanıcı İzolasyonu",
+    },
+    edCaptions: {
+      single:
+        "Track 1 Tek Tercih (n = 120): Saf Yönlendirme, sıfır ek prompt tokenıyla Temel Modeli anlamlı biçimde geçer (+14,2 puan, p = 0,0095); Seçici Metin ise %80,0 ile genel liderdir.",
+      concise:
+        "Biçimsel Davranış — Kısa Anlatım (n = 40): Aktivasyon yönlendirmesi %97,5 bilgi doğruluğunu koruyarak Temel Modele göre +40,0 puan sıçrama (%25 → %65) sağlar.",
+      ood:
+        "Görülmeyen Görev Ailesi — Seçenek Karşılaştırma (n = 30): Vektör çıkarımında hiç görülmedi. Yönlendirme OOD'de -27,8 puan düşerken Seçici Metin %73,3'te sağlam kalır.",
+      multi:
+        "Çoklu Tercih Birleşimi (n = 48): 2–3 vektörü aynı anda toplamak ciddi girişim yaratır (%8,3 birleşik başarı, %54,2 bilgi doğruluğu). Seçici Metin %41,7 (%89,6 doğruluk) ile en dayanıklı yöntemdir.",
+      e2e:
+        "Track 2 Uçtan Uca Çok Oturumlu (36 Senaryo, n = 90 Görev Turu): Doğal dil tercih çıkarımıyla Hibrit (%84,4), Seçici Metin ile başa baş kalırken (%83,3, p = 1,0) tur başına -18,3 girdi tokenı tasarruf eder.",
+    },
+    sandbox: {
+      concise: {
+        title: "Katman 22'de akışı bükün.",
+        narration:
+          "Sıfır tercih metni. Katman 22'deki bakır kuvvet alanı akış çizgilerini pürüzsüzce içeri toplar—%100 bilgi doğruluğuyla %91,7 doğrulama başarısına ulaşır.",
+        sampleAtZero:
+          'Temel Model (α=0.0): "DNS stands for Domain Name System, and it plays a crucial role..." (125+ kelime, kelime sınırını aşar)',
+        sampleAtSteer:
+          'Yönlendirilmiş @ L22 (α=1.5): "Domain Name System (DNS) maps hostnames to IP addresses via hierarchical resolvers and caches records using TTL." (19 kelime, %100 bilgi korundu)',
+      },
+      structured: {
+        title: "Katman 24'te akışı şeritlere ayırın.",
+        narration:
+          "Katman 24'te kuvvet alanı artık akışı üç düzenli paralel şeride ayırır—hiç metin talimatı olmadan yapılandırılmış madde listesi (%83,3 doğrulama başarısı) üretir.",
+        sampleAtZero:
+          "Temel Model (α=0.0): Talimat yokken düz metin veya garantisiz başlık yapısı üretilir.",
+        sampleAtSteer:
+          "Yönlendirilmiş @ L24 (α=1.0):\n- Açık soketleri yeniden kullanarak el sıkışma gecikmesini azaltır\n- Eşzamanlı yükü sınırlayarak veritabanı tükenmesini önler\n- Boştaki bağlantıları güvenle geri dönüştürür.",
+      },
+      expand_acronyms: {
+        title: "Katman 20'de zayıf sözlüksel sapma.",
+        narration:
+          "Dağınık kuvvet oklarına dikkat edin: MVCC, FPGA, DNS gibi kısaltmaları açmak genel bir üslup kayması değil sözlüksel hafıza gerektirir—bu yüzden başarı %50,0'da tavan yapar.",
+        sampleAtZero:
+          "Temel Model (α=0.0): Yaygın kısaltmaları doğal olarak ~%57 açar, ancak uzmanlık kısaltmalarını kaçırır.",
+        sampleAtSteer:
+          "Yönlendirilmiş @ L20 (α=1.5): En fazla %50,0 uyuma ulaşır (%100 doğruluk)—bu yüzden Hibrit yönlendirici kısaltma açmayı otomatik olarak metne bırakır.",
+      },
+      combine: {
+        title: "Katman 22 ve 24'te vektör çarpışması.",
+        narration:
+          "Yıkıcı çoklu vektör girişimi: Katman 22 (Kısa) ve Katman 24 (Madde Listesi) aynı anda etkinleşince akış çizgileri türbülansa girer—çoklu tercih başarısı %8,3'e çöker.",
+        sampleAtZero:
+          "Temel Model (α=0.0): %8,3 çoklu tercih başarısı, %75,0 bilgi doğruluğu.",
+        sampleAtSteer:
+          'Gerçek Hata (mp_cs_qa_01): 10 adet telgraf tarzı madde üretir ("- faster deployments: pre-built, tested servers..."), 85/75 kelimeyi aşar ve zorunlu "no_drift" bilgisini düşürür (%54,2 doğruluk).',
+      },
+    },
+  },
+};
 
 export async function bootCinematicStory(DATA, initCinematicScene) {
   let THREE = null;
@@ -23,6 +358,14 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
     ? initCinematicScene(THREE)
     : { setChapter: () => {}, setSandbox: () => {}, setExtracted: () => {} };
 
+  let lang = "en";
+  try {
+    const saved = localStorage.getItem("bpm_lang");
+    if (saved === "tr" || saved === "en") lang = saved;
+  } catch (_) {}
+
+  const T = () => I18N[lang];
+
   const progressBar = document.getElementById("progress-bar");
   const webglEl = document.getElementById("webgl-stage");
   const washEl = document.getElementById("story-wash");
@@ -34,7 +377,6 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
   function applyChapter(ch) {
     activeChapter = ch;
     stage.setChapter(ch);
-
     railDots.forEach((d, idx) => d.classList.toggle("active", idx === ch));
 
     if (washEl) {
@@ -43,14 +385,11 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
       else if (ch === 5) washEl.classList.add("is-sandbox");
       else if (ch === 6) washEl.classList.add("is-editorial");
     }
-
     if (webglEl) {
-      // Keep WebGL crisp & vivid throughout story and sandbox; gently recede behind long editorial transcripts
       webglEl.style.opacity = ch === 6 ? "0.22" : "1";
     }
   }
 
-  // Smooth scroll-linked chapter detection & reading hairline
   function onScroll() {
     const maxScroll = Math.max(1, document.body.scrollHeight - window.innerHeight);
     const frac = Math.min(1, Math.max(0, window.scrollY / maxScroll));
@@ -64,9 +403,7 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
         bestCh = Number(sec.dataset.chapter);
       }
     }
-    if (bestCh !== activeChapter) {
-      applyChapter(bestCh);
-    }
+    if (bestCh !== activeChapter) applyChapter(bestCh);
   }
 
   window.addEventListener("scroll", onScroll, { passive: true });
@@ -79,7 +416,6 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
   applyChapter(0);
   onScroll();
 
-  // Subtle Motion editorial typography reveal
   if (motion && motion.animate && motion.inView) {
     motion.animate(
       ".hero-top",
@@ -101,69 +437,29 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
     });
   }
 
-  // --- Chapter 4: Interactive Contrastive Subtraction Toggle ---
+  // --- Chapter 4: Contrastive Subtraction Toggle ---
   const btnSub = document.getElementById("btn-subtract");
   let isSubtracted = false;
+
+  function updateSubtractButton() {
+    if (!btnSub) return;
+    btnSub.innerHTML = isSubtracted ? T().btn_sub_off : T().btn_sub_on;
+  }
+
   if (btnSub) {
     btnSub.addEventListener("click", () => {
       isSubtracted = !isSubtracted;
       stage.setExtracted(isSubtracted);
-      btnSub.innerHTML = isSubtracted
-        ? "<span>Reset Dual Streams (h<sub>with</sub> &amp; h<sub>without</sub>)</span>"
-        : "<span>Simulate Subtraction (h<sub>with</sub> &minus; h<sub>without</sub>)</span>";
+      updateSubtractButton();
     });
   }
 
-  // --- Chapter 5: Full-Stage Interactive 3D Vector-Field Physics Sandbox ---
-  const PREF_CONFIG = {
-    concise: {
-      layer: 22,
-      title: "Bend the stream at Layer 22.",
-      defaultAlpha: 1.5,
-      zeroRef: { joint: 0.25, task: 1.0 },
-      narration:
-        "Zero prompt text. At Layer 22, the copper force field draws streamlines cleanly inward—jumping conciseness to 91.7% validation success at 100% factual accuracy.",
-      sampleAtZero:
-        'Baseline (alpha=0.0): "DNS stands for Domain Name System, and it plays a crucial role in computer networking by translating human-readable domain names..." (125+ words, exceeds limit)',
-      sampleAtSteer:
-        'Steered @ L22 (alpha=1.5): "Domain Name System (DNS) maps hostnames to IP addresses via hierarchical resolvers and caches records using TTL." (19 words, 100% facts kept)',
-    },
-    structured: {
-      layer: 24,
-      title: "Partition the stream at Layer 24.",
-      defaultAlpha: 1.0,
-      zeroRef: { joint: 0.375, task: 0.575 },
-      narration:
-        "At Layer 24, the force field partitions the residual stream into three crisp parallel bands—eliciting structured bullet formatting (83.3% validation joint success) without prompting.",
-      sampleAtZero:
-        "Baseline (alpha=0.0): Unprompted prose or inconsistent headings without guaranteed bullet structure.",
-      sampleAtSteer:
-        "Steered @ L24 (alpha=1.0):\n- Reuses open sockets to cut handshake latency\n- Caps concurrent load to prevent DB exhaustion\n- Recycles idle connections safely.",
-    },
-    expand_acronyms: {
-      layer: 20,
-      title: "Weak lexical drift at Layer 20.",
-      defaultAlpha: 1.5,
-      zeroRef: { joint: 0.475, task: 0.9 },
-      narration:
-        "Notice the disorganized field arrows: expanding arbitrary domain acronyms (MVCC, FPGA, DNS) requires lexical recall, not a global style shift—capping validation at 50.0%.",
-      sampleAtZero:
-        "Baseline (alpha=0.0): Naturally expands common acronyms ~57% of the time, but misses specialized acronyms.",
-      sampleAtSteer:
-        "Steered @ L20 (alpha=1.5): Peaks at 50.0% adherence (100% task accuracy)—so our Hybrid router automatically keeps acronym expansion in text.",
-    },
-    combine: {
-      layer: 22,
-      title: "Collision across Layers 22 & 24.",
-      defaultAlpha: 1.5,
-      zeroRef: { joint: 0.083, task: 0.75 },
-      narration:
-        "Destructive multi-vector interference: activating Layer 22 (Concise) and Layer 24 (Structured) simultaneously twists streamlines into turbulence—collapsing multi-preference accuracy to 8.3%.",
-      sampleAtZero:
-        "Baseline (alpha=0.0): 8.3% multi-preference joint success, 75.0% factual task accuracy.",
-      sampleAtSteer:
-        'Real Failure (mp_cs_qa_01): Emits 10 telegram bullets ("- faster deployments: pre-built, tested servers..."), hits 85/75 words, drops required fact "no_drift" (54.2% task accuracy).',
-    },
+  // --- Chapter 5: Interactive 3D Physics Sandbox ---
+  const PREF_META = {
+    concise: { layer: 22, defaultAlpha: 1.5, zeroRef: { joint: 0.25, task: 1.0 } },
+    structured: { layer: 24, defaultAlpha: 1.0, zeroRef: { joint: 0.375, task: 0.575 } },
+    expand_acronyms: { layer: 20, defaultAlpha: 1.5, zeroRef: { joint: 0.475, task: 0.9 } },
+    combine: { layer: 22, defaultAlpha: 1.5, zeroRef: { joint: 0.083, task: 0.75 } },
   };
 
   let sbPref = "concise";
@@ -180,18 +476,18 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
 
   function updateSandbox() {
     prefBtns.forEach((b) => b.classList.toggle("active", b.dataset.pref === sbPref));
-    const cfg = PREF_CONFIG[sbPref];
-    if (sbTitle) sbTitle.textContent = sbAlpha === 0 ? "Zero-alpha identity control." : cfg.title;
+    const meta = PREF_META[sbPref];
+    const copy = T().sandbox[sbPref];
+    if (sbTitle) sbTitle.textContent = sbAlpha === 0 ? T().sb_zero_title : copy.title;
     if (sbAlphaLabel) sbAlphaLabel.textContent = `α = ${sbAlpha.toFixed(2)}`;
 
-    let joint = cfg.zeroRef.joint;
-    let task = cfg.zeroRef.task;
+    let joint = meta.zeroRef.joint;
+    let task = meta.zeroRef.task;
 
     if (sbAlpha === 0) {
-      joint = cfg.zeroRef.joint;
-      task = cfg.zeroRef.task;
+      joint = meta.zeroRef.joint;
+      task = meta.zeroRef.task;
     } else if (sbPref === "combine") {
-      // Empirical Track 1 Multi-Pref result scaled smoothly with alpha
       const t = Math.min(1, sbAlpha / 1.5);
       joint = 0.083;
       task = 0.75 - t * (0.75 - 0.542);
@@ -199,7 +495,7 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
       const rec = DATA.tuning_sweep.find(
         (r) =>
           r.preference === sbPref &&
-          Number(r.layer) === cfg.layer &&
+          Number(r.layer) === meta.layer &&
           Math.abs(Number(r.alpha) - sbAlpha) < 0.01
       );
       if (rec) {
@@ -217,27 +513,21 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
       sbTask.className = "v " + (task < 0.75 ? "warn" : "");
     }
     if (sbNarration) {
-      sbNarration.textContent =
-        sbAlpha === 0
-          ? "Zero-coefficient control (α = 0.00): steering hooks execute an exact no-op—matching Baseline token-for-token with flat, unbent streamlines."
-          : cfg.narration;
+      sbNarration.textContent = sbAlpha === 0 ? T().sb_zero_narration : copy.narration;
     }
     if (sbSample) {
-      const txt = sbAlpha === 0 ? cfg.sampleAtZero : cfg.sampleAtSteer;
-      sbSample.innerHTML = `${escapeHtml(txt)}<code>Layer ${cfg.layer}${sbPref === "combine" ? " + Layer 24" : ""} &bull; α = ${sbAlpha.toFixed(2)} &bull; Qwen/Qwen3-8B (bf16)</code>`;
+      const txt = sbAlpha === 0 ? copy.sampleAtZero : copy.sampleAtSteer;
+      const lw = T().layer_word;
+      sbSample.innerHTML = `${escapeHtml(txt)}<code>${lw} ${meta.layer}${sbPref === "combine" ? ` + ${lw} 24` : ""} &bull; α = ${sbAlpha.toFixed(2)} &bull; Qwen/Qwen3-8B (bf16)</code>`;
     }
 
-    stage.setSandbox({
-      pref: sbPref,
-      layer: cfg.layer,
-      alpha: sbAlpha,
-    });
+    stage.setSandbox({ pref: sbPref, layer: meta.layer, alpha: sbAlpha });
   }
 
   prefBtns.forEach((btn) => {
     btn.addEventListener("click", () => {
       sbPref = btn.dataset.pref;
-      sbAlpha = PREF_CONFIG[sbPref].defaultAlpha;
+      sbAlpha = PREF_META[sbPref].defaultAlpha;
       if (sbSlider) sbSlider.value = String(sbAlpha);
       updateSandbox();
     });
@@ -249,81 +539,55 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
       updateSandbox();
     });
   }
-  updateSandbox();
 
-  // --- Chapter 6: Borderless Editorial Findings Chart ---
+  // --- Chapter 6: Borderless Editorial Chart ---
   const t1 = DATA.track1_single_summary.methods;
   const t1m = DATA.track1_multi_summary.methods;
   const t2 = DATA.track2_e2e_summary.generation_summary.methods;
 
-  const METHOD_PALETTE = [
-    { key: "selective_text", label: "Selective Text", color: "#1d4ed8" },
-    { key: "hybrid", label: "Hybrid Policy", color: "#1e7a5f" },
-    { key: "full_profile", label: "Full Profile", color: "#525b6e" },
-    { key: "steering", label: "Pure Steering", color: "#c9522b" },
-    { key: "baseline", label: "Baseline", color: "#9aa3b2" },
-  ];
-
-  const ED_VIEWS = {
-    single: {
-      caption:
-        "Track 1 Single-Preference (n = 120): Pure Steering significantly beats Baseline (+14.2 pp, p = 0.0095) with zero extra prompt tokens, while Selective Text leads overall at 80.0%.",
-      rows: METHOD_PALETTE.map((m) => ({
-        ...m,
-        val: t1[m.key].joint_success.rate,
-        meta: `${t1[m.key].tokens.mean_input_tokens.toFixed(0)} in tok`,
-      })),
-    },
-    concise: {
-      caption:
-        "Stylistic Behavior — Concise (n = 40): Activation steering delivers a +40.0 pp jump over Baseline (25% -> 65%) while preserving 97.5% factual accuracy.",
-      rows: METHOD_PALETTE.map((m) => ({
-        ...m,
-        val: t1[m.key].by_preference.concise.joint_success.rate,
-        meta: `task ${(t1[m.key].by_preference.concise.task_correctness.rate * 100).toFixed(0)}%`,
-      })),
-    },
-    ood: {
-      caption:
-        "Held-Out Unseen Task Family — Option Comparison (n = 30): Never seen during vector extraction or validation. Steering drops -27.8 pp out-of-distribution; Selective Text holds at 73.3%.",
-      rows: METHOD_PALETTE.map((m) => ({
-        ...m,
-        val: t1[m.key].transfer.unseen_ood_task_family.rate,
-        meta: `${(t1[m.key].transfer.transfer_gap_ood_minus_seen * 100).toFixed(1)} pp`,
-      })),
-    },
-    multi: {
-      caption:
-        "Multi-Preference Composition (n = 48): Summing 2–3 vectors creates severe interference (8.3% joint, 54.2% task accuracy). Selective Text remains most resilient at 41.7% (89.6% task).",
-      rows: METHOD_PALETTE.map((m) => ({
-        ...m,
-        val: t1m[m.key].joint_success.rate,
-        meta: `task ${(t1m[m.key].task_correctness.rate * 100).toFixed(0)}%`,
-      })),
-    },
-    e2e: {
-      caption:
-        "Track 2 End-to-End Multi-Session (36 Scenarios, n = 90 Task Turns): With natural-language preference extraction, Hybrid (84.4%) matches Selective Text (83.3%, p = 1.0) while saving -18.3 input tokens per turn.",
-      rows: METHOD_PALETTE.map((m) => ({
-        ...m,
-        val: t2[m.key].joint_success.rate,
-        meta: `${t2[m.key].tokens.mean_input_tokens.toFixed(0)} in tok`,
-      })),
-    },
+  const METHOD_COLORS = {
+    selective_text: "#1d4ed8",
+    hybrid: "#1e7a5f",
+    full_profile: "#525b6e",
+    steering: "#c9522b",
+    baseline: "#9aa3b2",
   };
+  const METHOD_KEYS = ["selective_text", "hybrid", "full_profile", "steering", "baseline"];
 
   const edTabs = document.querySelectorAll(".ed-tab");
   const edCaption = document.getElementById("ed-caption");
   const edBars = document.getElementById("ed-bars");
+  let activeEdView = "single";
 
   function renderEditorialChart(key) {
+    activeEdView = key;
     edTabs.forEach((t) => t.classList.toggle("active", t.dataset.edView === key));
-    const v = ED_VIEWS[key];
-    if (!v || !edBars) return;
-    if (edCaption) edCaption.textContent = v.caption;
+    if (!edBars) return;
+    if (edCaption) edCaption.textContent = T().edCaptions[key];
 
-    const sorted = [...v.rows].sort((a, b) => b.val - a.val);
-    edBars.innerHTML = sorted
+    const rows = METHOD_KEYS.map((mk) => {
+      let val = 0;
+      let meta = "";
+      if (key === "single") {
+        val = t1[mk].joint_success.rate;
+        meta = `${t1[mk].tokens.mean_input_tokens.toFixed(0)} ${T().in_tok} tok`;
+      } else if (key === "concise") {
+        val = t1[mk].by_preference.concise.joint_success.rate;
+        meta = `${(t1[mk].by_preference.concise.task_correctness.rate * 100).toFixed(0)}% acc`;
+      } else if (key === "ood") {
+        val = t1[mk].transfer.unseen_ood_task_family.rate;
+        meta = `${(t1[mk].transfer.transfer_gap_ood_minus_seen * 100).toFixed(1)} pp`;
+      } else if (key === "multi") {
+        val = t1m[mk].joint_success.rate;
+        meta = `${(t1m[mk].task_correctness.rate * 100).toFixed(0)}% acc`;
+      } else {
+        val = t2[mk].joint_success.rate;
+        meta = `${t2[mk].tokens.mean_input_tokens.toFixed(0)} ${T().in_tok} tok`;
+      }
+      return { key: mk, label: T().methods[mk], color: METHOD_COLORS[mk], val, meta };
+    }).sort((a, b) => b.val - a.val);
+
+    edBars.innerHTML = rows
       .map(
         (r) => `
       <div class="ed-bar-row">
@@ -338,24 +602,8 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
   }
 
   edTabs.forEach((t) => t.addEventListener("click", () => renderEditorialChart(t.dataset.edView)));
-  renderEditorialChart("single");
 
-  // --- Chapter 6: Borderless Real Qwen3-8B Multi-Session Replay (Zero <select> glitches) ---
-  const SCENARIO_TITLES = {
-    ms_A_persist_concise_01: "Persistence & OOD",
-    ms_B_override_expand_acronyms_01: "One-Shot Exception",
-    ms_C_cancel_structured_01: "Cancellation",
-    ms_E_isolation_expand_acronyms_01: "Cross-User Isolation",
-  };
-
-  const METHOD_LABELS = {
-    baseline: "Baseline",
-    full_profile: "Full Profile",
-    selective_text: "Selective Text",
-    steering: "Steering",
-    hybrid: "Hybrid",
-  };
-
+  // --- Chapter 6: Borderless Real Qwen3-8B Multi-Session Replay ---
   const rScenarioTabs = document.getElementById("replay-scenario-tabs");
   const rSessions = document.getElementById("replay-sessions");
   const rUtterance = document.getElementById("replay-utterance");
@@ -371,7 +619,7 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
   function cleanUser(raw) {
     if (/^alice/i.test(raw)) return "Alice";
     if (/^bob/i.test(raw)) return "Bob";
-    return "User A";
+    return T().user_a;
   }
 
   function markAcronyms(text, turn) {
@@ -397,33 +645,37 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
       gen.applied_preferences_steered.length === 0;
 
     const vClass = ev.joint_success || isIsolated ? "pass" : "fail";
-    const vText = ev.joint_success ? "PASS" : isIsolated ? "0 LEAK · ISOLATED" : "FAIL";
+    const vText = ev.joint_success
+      ? T().verdict_pass
+      : isIsolated
+      ? T().verdict_isolated
+      : T().verdict_fail;
 
     const mech = gen.applied_preferences_steered.length
-      ? `Vector: ${gen.applied_preferences_steered.map((p) => `${p}@L${gen.steering_layers[p]}`).join(", ")}`
+      ? `${T().mech_vec}: ${gen.applied_preferences_steered.map((p) => `${p}@L${gen.steering_layers[p]}`).join(", ")}`
       : gen.applied_preferences_text.length
-      ? `Prompt: ${gen.applied_preferences_text.join(", ")}`
-      : "No preference applied";
+      ? `${T().mech_prompt}: ${gen.applied_preferences_text.join(", ")}`
+      : T().mech_none;
 
     if (!slot) {
       return `
         <div class="extra-method-row">
           <div class="split-col-head">
-            <strong style="font-size:14px;color:var(--ink)">${escapeHtml(METHOD_LABELS[methodKey])}</strong>
+            <strong style="font-size:14px;color:var(--ink)">${escapeHtml(T().methods[methodKey])}</strong>
             <span class="verdict ${vClass}">${vText}</span>
           </div>
           <div class="reply-prose">${markAcronyms(gen.response_text, turn)}</div>
           <div class="reply-foot">
             <span>${escapeHtml(mech)}</span>
-            <span>${gen.input_tokens} in &middot; ${wc} words &middot; ${gen.ttft_ms.toFixed(0)} ms</span>
+            <span>${gen.input_tokens} ${T().in_tok} &middot; ${wc} ${T().words_unit} &middot; ${gen.ttft_ms.toFixed(0)} ms</span>
           </div>
         </div>`;
     }
 
-    const pillsHtml = Object.entries(METHOD_LABELS)
+    const pillsHtml = ["baseline", "full_profile", "selective_text", "steering", "hybrid"]
       .map(
-        ([k, v]) =>
-          `<button class="m-pill ${k === methodKey ? "active" : ""}" data-slot="${slot}" data-method="${k}">${v}</button>`
+        (k) =>
+          `<button class="m-pill ${k === methodKey ? "active" : ""}" data-slot="${slot}" data-method="${k}">${escapeHtml(T().methods[k])}</button>`
       )
       .join("");
 
@@ -436,7 +688,7 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
         <div class="reply-prose">${markAcronyms(gen.response_text, turn)}</div>
         <div class="reply-foot">
           <span>${escapeHtml(mech)}</span>
-          <span>${gen.input_tokens} in &middot; ${wc} words &middot; ${gen.ttft_ms.toFixed(0)} ms</span>
+          <span>${gen.input_tokens} ${T().in_tok} &middot; ${wc} ${T().words_unit} &middot; ${gen.ttft_ms.toFixed(0)} ms</span>
         </div>
       </div>`;
   }
@@ -448,7 +700,7 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
     rScenarioTabs.innerHTML = sids
       .map(
         (id) =>
-          `<button class="sc-pill ${id === curSid ? "active" : ""}" data-sid="${id}">${escapeHtml(SCENARIO_TITLES[id] || id)}</button>`
+          `<button class="sc-pill ${id === curSid ? "active" : ""}" data-sid="${id}">${escapeHtml(T().scenarios[id] || id)}</button>`
       )
       .join("");
     rScenarioTabs.querySelectorAll(".sc-pill").forEach((btn) =>
@@ -482,24 +734,24 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
         tr.method === "baseline"
     );
 
-    const stored = trace && trace.stored_active.length ? trace.stored_active.join(", ") : "empty";
-    const resolved = trace && trace.resolved_active.length ? trace.resolved_active.join(", ") : "none";
+    const stored = trace && trace.stored_active.length ? trace.stored_active.join(", ") : T().empty_word;
+    const resolved = trace && trace.resolved_active.length ? trace.resolved_active.join(", ") : T().none_word;
     const suppressed = trace && trace.suppressed.length ? trace.suppressed.join(", ") : "";
 
     rUtterance.innerHTML = `
-      <div class="chapter-num" style="margin-bottom:4px">Session ${turn.session_index} &bull; ${escapeHtml(cleanUser(turn.user_id))} &bull; ${escapeHtml(turn.task_family.replace("_", " "))}</div>
+      <div class="chapter-num" style="margin-bottom:4px">${T().session_word} ${turn.session_index} &bull; ${escapeHtml(cleanUser(turn.user_id))} &bull; ${escapeHtml(turn.task_family.replace("_", " "))}</div>
       <div class="utterance-text">&ldquo;${escapeHtml(turn.utterance)}&rdquo;</div>
       <div class="trace-meta">
-        <span>LLM Extractor: <strong>${escapeHtml(trace ? trace.predicted_class : "n/a")}</strong></span>
-        <span>Stored Profile: <strong>${escapeHtml(stored)}</strong></span>
-        <span>Active This Turn: <strong class="copper">${escapeHtml(resolved)}</strong></span>
-        ${suppressed ? `<span>One-Shot Suppressed: <strong class="copper">${escapeHtml(suppressed)}</strong></span>` : ""}
+        <span>${T().extractor_lbl} <strong>${escapeHtml(trace ? trace.predicted_class : "n/a")}</strong></span>
+        <span>${T().stored_lbl} <strong>${escapeHtml(stored)}</strong></span>
+        <span>${T().active_lbl} <strong class="copper">${escapeHtml(resolved)}</strong></span>
+        ${suppressed ? `<span>${T().suppressed_lbl} <strong class="copper">${escapeHtml(suppressed)}</strong></span>` : ""}
       </div>
     `;
 
     if (!turn.is_task_turn) {
       rCompare.innerHTML = `<div style="grid-column:1/-1;font-size:15px;color:var(--ink-2);padding:12px 0">
-        This session updates the user's memory state only. Select <strong>S${turn.session_index + 1}</strong> above to compare how the model answers in a fresh session with zero conversation history.
+        ${T().state_only_msg(turn.session_index + 1)}
       </div>`;
       if (rExtra) rExtra.innerHTML = "";
       return;
@@ -519,14 +771,45 @@ export async function bootCinematicStory(DATA, initCinematicScene) {
     });
 
     if (rExtra) {
-      const rest = Object.keys(METHOD_LABELS).filter((k) => k !== leftM && k !== rightM);
+      const rest = ["baseline", "full_profile", "selective_text", "steering", "hybrid"].filter(
+        (k) => k !== leftM && k !== rightM
+      );
       rExtra.innerHTML = `<div class="extra-methods-stack">
         ${rest.map((k) => renderSplitColumn(k, exId, turn, null)).join("")}
       </div>`;
     }
   }
 
-  renderReplay();
+  // --- Global Language Switcher (EN / TR) ---
+  const langBtns = document.querySelectorAll(".lang-btn");
+
+  function setLanguage(nextLang) {
+    lang = nextLang === "tr" ? "tr" : "en";
+    document.documentElement.lang = lang;
+    document.title = T().page_title;
+    try {
+      localStorage.setItem("bpm_lang", lang);
+    } catch (_) {}
+
+    langBtns.forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const val = T()[el.dataset.i18n];
+      if (typeof val === "string") el.textContent = val;
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+      const val = T()[el.dataset.i18nHtml];
+      if (typeof val === "string") el.innerHTML = val;
+    });
+
+    updateSubtractButton();
+    updateSandbox();
+    renderEditorialChart(activeEdView);
+    renderReplay();
+  }
+
+  langBtns.forEach((btn) => btn.addEventListener("click", () => setLanguage(btn.dataset.lang)));
+  setLanguage(lang);
 }
 
 function escapeHtml(s) {
