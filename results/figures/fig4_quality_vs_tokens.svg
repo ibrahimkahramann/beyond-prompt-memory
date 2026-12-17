@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="380.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">Quality vs. Input Prompt Cost (Qwen3-8B, bfloat16, L4 GPU)</text>
+  <text x="380.0" y="47" text-anchor="middle" font-size="11.5" fill="#64748b">Circles = Track 1 Single-Preference (n=120)   |   Squares = Track 2 End-to-End Multi-Session (n=90)</text>
+  <line x1="74" y1="342.0" x2="726" y2="342.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="346.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+  <line x1="74" y1="288.0" x2="726" y2="288.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="292.0" text-anchor="end" font-size="11" fill="#475569">20%</text>
+  <line x1="74" y1="234.0" x2="726" y2="234.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="238.0" text-anchor="end" font-size="11" fill="#475569">40%</text>
+  <line x1="74" y1="180.0" x2="726" y2="180.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="184.0" text-anchor="end" font-size="11" fill="#475569">60%</text>
+  <line x1="74" y1="126.0" x2="726" y2="126.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="130.0" text-anchor="end" font-size="11" fill="#475569">80%</text>
+  <line x1="74" y1="72.0" x2="726" y2="72.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="64" y="76.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+  <line x1="102.3" y1="72" x2="102.3" y2="342" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="102.3" y="360.0" text-anchor="middle" font-size="11" fill="#475569">50</text>
+  <line x1="244.1" y1="72" x2="244.1" y2="342" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="244.1" y="360.0" text-anchor="middle" font-size="11" fill="#475569">75</text>
+  <line x1="385.8" y1="72" x2="385.8" y2="342" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="385.8" y="360.0" text-anchor="middle" font-size="11" fill="#475569">100</text>
+  <line x1="527.6" y1="72" x2="527.6" y2="342" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="527.6" y="360.0" text-anchor="middle" font-size="11" fill="#475569">125</text>
+  <line x1="669.3" y1="72" x2="669.3" y2="342" stroke="#f1f5f9" stroke-width="1"/>
+  <text x="669.3" y="360.0" text-anchor="middle" font-size="11" fill="#475569">150</text>
+  <line x1="74" y1="72" x2="74" y2="342" stroke="#475569" stroke-width="1.2"/>
+  <line x1="74" y1="342" x2="726" y2="342" stroke="#475569" stroke-width="1.2"/>
+  <text x="400.0" y="386" text-anchor="middle" font-size="12" font-weight="600" fill="#334155">Mean Input Tokens per Request (Excluding One-Time / Extractor Overhead)</text>
+  <text x="20" y="207.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 20 207.0)">Joint Success Rate</text>
+  <circle cx="237.7" cy="243.0" r="7" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="237.7" y="261.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Baseline (T1)</text>
+  <rect x="128.0" y="198.0" width="12" height="12" fill="#94a3b8" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="134.0" y="192.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Baseline (T2)</text>
+  <circle cx="649.2" cy="157.5" r="7" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="649.2" y="145.5" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Full Profile (T1)</text>
+  <rect x="314.7" y="111.0" width="12" height="12" fill="#64748b" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="354.7" y="131.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Full Profile (T2)</text>
+  <circle cx="453.2" cy="126.0" r="7" fill="#2563eb" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="453.2" y="114.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Selective Text (T1)</text>
+  <rect x="295.5" y="111.0" width="12" height="12" fill="#2563eb" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="273.5" y="133.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Selective Text (T2)</text>
+  <circle cx="237.7" cy="204.8" r="7" fill="#ea580c" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="237.7" y="192.8" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Steering (T1)</text>
+  <rect x="128.0" y="129.0" width="12" height="12" fill="#ea580c" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="134.0" y="123.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Steering (T2)</text>
+  <circle cx="320.9" cy="173.2" r="7" fill="#0d9488" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="320.9" y="161.2" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Hybrid (T1)</text>
+  <rect x="191.7" y="108.0" width="12" height="12" fill="#0d9488" stroke="#0f172a" stroke-width="1.2"/>
+  <text x="197.7" y="101.0" text-anchor="middle" font-size="10.5" font-weight="600" fill="#0f172a">Hybrid (T2)</text>
+</svg>

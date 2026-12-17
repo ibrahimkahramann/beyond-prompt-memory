@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 420" width="780" height="420" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="780" height="420" fill="#ffffff"/>
+  <text x="390.0" y="28" text-anchor="middle" font-size="16" font-weight="700" fill="#0f172a">In-Distribution (Seen Families) vs. Held-Out OOD Transfer (Option Comparison)</text>
+  <text x="390.0" y="47" text-anchor="middle" font-size="11.5" fill="#64748b">Track 1 Single-Preference: Seen (n=90) vs. Held-Out OOD (n=30)</text>
+  <rect x="127.0" y="58.0" width="12" height="12" rx="2" fill="#94a3b8"/>
+  <text x="144.0" y="68.0" font-size="11.5" fill="#334155">Baseline</text>
+  <rect x="239.0" y="58.0" width="12" height="12" rx="2" fill="#64748b"/>
+  <text x="256.0" y="68.0" font-size="11.5" fill="#334155">Full Profile</text>
+  <rect x="351.0" y="58.0" width="12" height="12" rx="2" fill="#2563eb"/>
+  <text x="368.0" y="68.0" font-size="11.5" fill="#334155">Selective Text</text>
+  <rect x="463.0" y="58.0" width="12" height="12" rx="2" fill="#ea580c"/>
+  <text x="480.0" y="68.0" font-size="11.5" fill="#334155">Steering</text>
+  <rect x="575.0" y="58.0" width="12" height="12" rx="2" fill="#0d9488"/>
+  <text x="592.0" y="68.0" font-size="11.5" fill="#334155">Hybrid</text>
+  <line x1="72" y1="352.0" x2="756" y2="352.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="356.0" text-anchor="end" font-size="11" fill="#475569">0%</text>
+  <line x1="72" y1="298.0" x2="756" y2="298.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="302.0" text-anchor="end" font-size="11" fill="#475569">20%</text>
+  <line x1="72" y1="244.0" x2="756" y2="244.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="248.0" text-anchor="end" font-size="11" fill="#475569">40%</text>
+  <line x1="72" y1="190.0" x2="756" y2="190.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="194.0" text-anchor="end" font-size="11" fill="#475569">60%</text>
+  <line x1="72" y1="136.0" x2="756" y2="136.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="140.0" text-anchor="end" font-size="11" fill="#475569">80%</text>
+  <line x1="72" y1="82.0" x2="756" y2="82.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="62" y="86.0" text-anchor="end" font-size="11" fill="#475569">100%</text>
+  <line x1="72" y1="82" x2="72" y2="352" stroke="#475569" stroke-width="1.2"/>
+  <line x1="72" y1="352" x2="756" y2="352" stroke="#475569" stroke-width="1.2"/>
+  <text x="20" y="217.0" text-anchor="middle" font-size="12" font-weight="600" fill="#334155" transform="rotate(-90 20 217.0)">Joint Success Rate</text>
+  <rect x="174.0" y="250.0" width="26.0" height="102.0" rx="2" fill="#94a3b8"/>
+  <line x1="187.0" y1="223.0" x2="187.0" y2="280.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="184.0" y1="223.0" x2="190.0" y2="223.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="184.0" y1="280.0" x2="190.0" y2="280.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="187.0" y="218.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">38%</text>
+  <rect x="202.0" y="166.0" width="26.0" height="186.0" rx="2" fill="#64748b"/>
+  <line x1="215.0" y1="142.0" x2="215.0" y2="193.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="212.0" y1="142.0" x2="218.0" y2="142.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="212.0" y1="193.0" x2="218.0" y2="193.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="215.0" y="137.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">69%</text>
+  <rect x="230.0" y="130.0" width="26.0" height="222.0" rx="2" fill="#2563eb"/>
+  <line x1="243.0" y1="109.0" x2="243.0" y2="151.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="240.0" y1="109.0" x2="246.0" y2="109.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="240.0" y1="151.0" x2="246.0" y2="151.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="243.0" y="104.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">82%</text>
+  <rect x="258.0" y="196.0" width="26.0" height="156.0" rx="2" fill="#ea580c"/>
+  <line x1="271.0" y1="166.0" x2="271.0" y2="223.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="268.0" y1="166.0" x2="274.0" y2="166.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="268.0" y1="223.0" x2="274.0" y2="223.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="271.0" y="161.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">58%</text>
+  <rect x="286.0" y="157.0" width="26.0" height="195.0" rx="2" fill="#0d9488"/>
+  <line x1="299.0" y1="133.0" x2="299.0" y2="184.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="296.0" y1="133.0" x2="302.0" y2="133.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="296.0" y1="184.0" x2="302.0" y2="184.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="299.0" y="128.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">72%</text>
+  <text x="243.0" y="374.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Seen Task Families (n=90)</text>
+  <rect x="516.0" y="262.0" width="26.0" height="90.0" rx="2" fill="#94a3b8"/>
+  <line x1="529.0" y1="217.0" x2="529.0" y2="307.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="526.0" y1="217.0" x2="532.0" y2="217.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="526.0" y1="307.0" x2="532.0" y2="307.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="529.0" y="212.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">33%</text>
+  <rect x="544.0" y="172.0" width="26.0" height="180.0" rx="2" fill="#64748b"/>
+  <line x1="557.0" y1="127.0" x2="557.0" y2="217.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="554.0" y1="127.0" x2="560.0" y2="127.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="554.0" y1="217.0" x2="560.0" y2="217.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="557.0" y="122.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">67%</text>
+  <rect x="572.0" y="154.0" width="26.0" height="198.0" rx="2" fill="#2563eb"/>
+  <line x1="585.0" y1="109.0" x2="585.0" y2="199.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="582.0" y1="109.0" x2="588.0" y2="109.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="582.0" y1="199.0" x2="588.0" y2="199.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="585.0" y="104.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">73%</text>
+  <rect x="600.0" y="271.0" width="26.0" height="81.0" rx="2" fill="#ea580c"/>
+  <line x1="613.0" y1="226.0" x2="613.0" y2="316.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="610.0" y1="226.0" x2="616.0" y2="226.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="610.0" y1="316.0" x2="616.0" y2="316.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="613.0" y="221.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">30%</text>
+  <rect x="628.0" y="262.0" width="26.0" height="90.0" rx="2" fill="#0d9488"/>
+  <line x1="641.0" y1="217.0" x2="641.0" y2="307.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="638.0" y1="217.0" x2="644.0" y2="217.0" stroke="#0f172a" stroke-width="1.1"/>
+  <line x1="638.0" y1="307.0" x2="644.0" y2="307.0" stroke="#0f172a" stroke-width="1.1"/>
+  <text x="641.0" y="212.0" text-anchor="middle" font-size="9.5" font-weight="600" fill="#1e293b">33%</text>
+  <text x="585.0" y="374.0" text-anchor="middle" font-size="12" font-weight="600" fill="#0f172a">Held-Out OOD: Option Comparison (n=30)</text>
+</svg>
