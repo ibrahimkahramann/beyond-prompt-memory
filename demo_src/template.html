@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Beyond Prompt Memory — Activation Steering vs. Prompt Memory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+/*__INLINE_CSS__*/
+  </style>
+</head>
+<body>
+  <!-- Full-Viewport Three.js Frosted Crystal 36-Layer Transformer -->
+  <div id="webgl-backdrop" aria-hidden="true"></div>
+  <div class="backdrop-veil" aria-hidden="true"></div>
+
+  <!-- Minimal Glass Navbar -->
+  <div class="nav-wrap">
+    <nav class="nav-glass">
+      <a class="nav-brand" href="#top">
+        <span class="brand-dot"></span>
+        <span>Beyond Prompt Memory</span>
+      </a>
+      <div class="nav-links">
+        <a href="#mechanism">Mechanism</a>
+        <a href="#dial">3D Steering Dial</a>
+        <a href="#evidence">Results</a>
+        <a href="#replay">Live Replay</a>
+        <a class="nav-cta" href="https://github.com/ibrahimkahramann/beyond-prompt-memory" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </nav>
+  </div>
+
+  <main id="top" class="page-shell">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="glass glass-dark hero-card">
+        <div class="kicker">Empirical Study &bull; Qwen/Qwen3-8B</div>
+        <h1 class="hero-title">
+          Remembering your style <em>without repeating your prompt.</em>
+        </h1>
+        <p class="hero-lead">
+          We tested whether nudging a language model's internal layers with a tiny steering vector can replace pasting user preference rules into every chat.
+        </p>
+        <div class="hero-metrics">
+          <div class="metric-item">
+            <div class="num accent">+40 pp</div>
+            <div class="lbl">Conciseness gain, 0 prompt tokens</div>
+          </div>
+          <div class="metric-item">
+            <div class="num">80.0%</div>
+            <div class="lbl">Selective text memory (best overall)</div>
+          </div>
+          <div class="metric-item">
+            <div class="num">84.4%</div>
+            <div class="lbl">Hybrid multi-session accuracy</div>
+          </div>
+        </div>
+        <div class="hero-cta-row">
+          <a href="#mechanism" class="btn btn-solid">See How It Works</a>
+          <a href="#replay" class="btn btn-ghost">Compare Real Outputs</a>
+        </div>
+      </div>
+
+      <!-- Clean 3-Mode 3D Scene Dock -->
+      <div class="glass glass-dark scene-dock">
+        <div class="dock-seg" role="tablist" aria-label="3D simulation mode">
+          <button class="dock-btn" data-mode="prompt">Prompt Memory</button>
+          <button class="dock-btn active" data-mode="steering">Activation Steering</button>
+          <button class="dock-btn" data-mode="interference">Vector Collision</button>
+        </div>
+        <p id="dock-caption" class="dock-caption"></p>
+        <span class="dock-hint">Drag 3D space to orbit</span>
+      </div>
+    </section>
+
+    <!-- SCENE 1: ZERO-JARGON MECHANISM -->
+    <section id="mechanism" class="section">
+      <div class="section-head reveal">
+        <div class="kicker">01 &bull; The Idea in 30 Seconds</div>
+        <h2 class="section-title">How a single vector steers a 36-layer brain.</h2>
+        <p class="section-sub">
+          Instead of reminding the model of your preferences in English every turn, we isolate the internal direction of a behavior once and gently add it mid-thought.
+        </p>
+      </div>
+
+      <div class="steps-grid">
+        <article class="glass step-card reveal">
+          <span class="step-num">01 / CONTRAST</span>
+          <h3>Ask Twice</h3>
+          <p>Run 108 paired questions through Qwen3-8B—once with a preference rule and once without.</p>
+        </article>
+        <article class="glass step-card reveal">
+          <span class="step-num">02 / EXTRACT</span>
+          <h3>Subtract Activations</h3>
+          <p>Average the hidden-state difference at each layer to obtain one clean behavioral compass.</p>
+        </article>
+        <article class="glass step-card reveal">
+          <span class="step-num">03 / STEER</span>
+          <h3>Nudge Layer 22</h3>
+          <p>In future sessions, send zero preference text—just add <code>alpha * v</code> during inference.</p>
+        </article>
+      </div>
+
+      <details class="glass-expand reveal">
+        <summary>Technical details: exact hook equation, zero-alpha identity control &amp; fairness guards</summary>
+        <div class="expand-body">
+          All five methods run on the exact same open-weights model (<code>Qwen/Qwen3-8B</code>, <code>bfloat16</code>, greedy decoding, NVIDIA L4 24 GB) with identical base system prompts. Pure steering is runtime-asserted to receive zero past preference text. Setting <code>alpha = 0.0</code> produces bit-for-bit identical output to Baseline.
+          <div class="mono-block">v_l = mean( h_pos_l - h_neg_l )   across 108 disjoint contrastive pairs
+h'_l = h_l + alpha * v_l          applied at final prompt token &amp; every decode token</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- SCENE 2: INTERACTIVE 3D STEERING DIAL -->
+    <section id="dial" class="section">
+      <div class="section-head reveal">
+        <div class="kicker">02 &bull; Interactive 3D Lab</div>
+        <h2 class="section-title">Feel where steering works—and where it stops.</h2>
+        <p class="section-sub">
+          Move the dial to explore real Qwen3-8B validation scores across layers and strengths.
+        </p>
+      </div>
+
+      <div class="glass glass-dark lab-shell reveal">
+        <div class="compass-box">
+          <canvas id="latent-compass-canvas"></canvas>
+          <div class="compass-caption">
+            <span>Silver h &middot; Gold &alpha;&middot;v &middot; White h'</span>
+            <span id="compass-norm">L22 ||v|| = 71.9</span>
+          </div>
+        </div>
+
+        <div class="lab-right">
+          <div>
+            <div class="ctrl-label"><span>Preference</span></div>
+            <div class="pill-row">
+              <button class="pill active" data-lab-pref="concise">Concise</button>
+              <button class="pill" data-lab-pref="structured">Structured</button>
+              <button class="pill" data-lab-pref="expand_acronyms">Acronyms</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-label"><span>Layer (of 36)</span></div>
+            <div class="pill-row">
+              <button class="pill" data-lab-layer="16">L16</button>
+              <button class="pill" data-lab-layer="20">L20</button>
+              <button class="pill active" data-lab-layer="22">L22</button>
+              <button class="pill" data-lab-layer="24">L24</button>
+            </div>
+          </div>
+
+          <div>
+            <div class="ctrl-label">
+              <span>Steering Strength</span>
+              <code id="alpha-val">alpha = 1.50</code>
+            </div>
+            <input id="alpha-slider" class="dial-slider" type="range" min="0" max="2" step="0.5" value="1.5" />
+            <div class="dial-ticks">
+              <span>0.0 (Off)</span><span>0.5</span><span>1.0</span><span>1.5</span><span>2.0</span>
+            </div>
+          </div>
+
+          <div class="readout-trio">
+            <div class="readout-box"><div id="r-joint" class="val">91.7%</div><div class="key">Joint Success</div></div>
+            <div class="readout-box"><div id="r-adh" class="val">91.7%</div><div class="key">Style Match</div></div>
+            <div class="readout-box"><div id="r-task" class="val">100.0%</div><div class="key">Fact Accuracy</div></div>
+          </div>
+
+          <p id="lab-one-liner" class="lab-one-liner"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCENE 3: EMPIRICAL EVIDENCE -->
+    <section id="evidence" class="section">
+      <div class="section-head reveal">
+        <div class="kicker">03 &bull; Empirical Results</div>
+        <h2 class="section-title">Selective text still wins broadly; hybrid closes the gap.</h2>
+        <p class="section-sub">
+          Across 1,350+ generations, activation steering proves strong for isolated style—but fragile on unseen tasks and combined rules.
+        </p>
+      </div>
+
+      <div class="glass glass-dark chart-card reveal">
+        <div class="chart-top">
+          <div class="dock-seg">
+            <button class="dock-btn active" data-view="single">Overall (n=120)</button>
+            <button class="dock-btn" data-view="concise">Concise (n=40)</button>
+            <button class="dock-btn" data-view="ood">Unseen OOD (n=30)</button>
+            <button class="dock-btn" data-view="e2e">Multi-Session (n=90)</button>
+          </div>
+        </div>
+        <p id="chart-note" style="margin:0 0 20px;font-size:14px;color:var(--ink-2)"></p>
+        <div id="bars-list" class="bars-list"></div>
+
+        <details class="glass-expand">
+          <summary>View paired statistical tests (95% bootstrap CI &amp; exact McNemar p-values)</summary>
+          <div class="expand-body">
+            <div class="mono-block">Track 1 Single (n=120):
+  Steering vs. Baseline       : +14.2 pp  95% CI [+4.2, +23.4]   McNemar p = 0.0095
+  Steering vs. Selective Text : -29.2 pp  95% CI [-38.3, -20.0]  McNemar p = 3.11e-08
+  Hybrid   vs. Selective Text : -17.5 pp  95% CI [-26.7, -10.0]  McNemar p = 1.04e-04
+
+Track 2 End-to-End Multi-Session (n=90):
+  Steering vs. Baseline       : +25.6 pp  95% CI [+15.6, +35.6]  McNemar p = 5.65e-06
+  Hybrid   vs. Selective Text : +1.1 pp   95% CI [-4.4, +6.7]    McNemar p = 1.0000</div>
+          </div>
+        </details>
+      </div>
+
+      <div class="insights-row">
+        <article class="glass insight-tile reveal">
+          <h3>Style vs. Lexical Split</h3>
+          <p>Conciseness steers cleanly (+40 pp), whereas acronym expansion fails (-7.5 pp) and needs text.</p>
+          <details class="glass-expand">
+            <summary>Why?</summary>
+            <div class="expand-body">
+              Length and bullet formatting act as global output styles captured by a single residual direction; recalling exact expansions for arbitrary acronyms requires lexical knowledge.
+            </div>
+          </details>
+        </article>
+
+        <article class="glass insight-tile reveal">
+          <h3>Multi-Vector Interference</h3>
+          <p>Summing 2–3 vectors collapses accuracy to 8.3% and drops factual retention by 21 points.</p>
+          <details class="glass-expand">
+            <summary>Real failure output</summary>
+            <div class="expand-body">
+              <div class="mono-block">mp_cs_qa_01 (Concise + Structured Steering):
+"- Reduced config errors: immutably configured servers...
+ - faster deployments: pre-built, tested servers...
+ - secure: no root access..."
+(10 telegram bullets, 85/75 words, missed "no_drift")</div>
+            </div>
+          </details>
+        </article>
+
+        <article class="glass insight-tile reveal">
+          <h3>The Short-Prompt Myth</h3>
+          <p>Saving 38 input tokens did not make steering faster—decode length dominated warm latency.</p>
+          <details class="glass-expand">
+            <summary>Latency &amp; extractor cost</summary>
+            <div class="expand-body">
+              Warm median latency on L4: <strong>2.67 s</strong> for Selective Text vs. <strong>4.60 s</strong> for Pure Steering. Meanwhile, Track 2's LLM preference extractor consumed 32,362 input tokens and caused an 8.46% false-persistence rate (50% cancel recall; 16.7% task-scoped recall).
+            </div>
+          </details>
+        </article>
+      </div>
+    </section>
+
+    <!-- SCENE 4: FOCUSED REAL MODEL REPLAY -->
+    <section id="replay" class="section">
+      <div class="section-head reveal">
+        <div class="kicker">04 &bull; Real Model Outputs</div>
+        <h2 class="section-title">Inspect real Qwen3-8B multi-session conversations.</h2>
+        <p class="section-sub">
+          Step through fresh sessions—persistence, one-shot exceptions, cancellations, and cross-user isolation—and compare any two methods side by side.
+        </p>
+      </div>
+
+      <div class="glass glass-dark replay-controls reveal">
+        <div class="replay-top">
+          <select id="scenario-select" class="clean-select" aria-label="Select multi-session scenario"></select>
+          <div id="session-steps" class="session-steps"></div>
+        </div>
+      </div>
+
+      <div id="prompt-strip" class="glass prompt-strip reveal"></div>
+      <div id="compare-two" class="compare-two reveal"></div>
+
+      <details class="glass-expand reveal">
+        <summary>Expand remaining 3 methods for this session</summary>
+        <div id="all-methods-body" class="expand-body"></div>
+      </details>
+    </section>
+
+    <!-- FOOTER -->
+    <section class="section" style="margin-bottom:64px">
+      <div class="glass footer-card reveal">
+        <div>
+          <h3 style="font-size:20px;color:var(--ink-1)">Reproducible Open-Source Research</h3>
+          <div class="footer-meta">
+            Qwen/Qwen3-8B (bf16) &bull; NVIDIA L4 24 GB &bull; 0 leakage errors &bull; alpha=0 exact identity
+          </div>
+        </div>
+        <div class="hero-cta-row">
+          <a href="https://github.com/ibrahimkahramann/beyond-prompt-memory/blob/main/paper/report.md" target="_blank" rel="noopener" class="btn btn-solid">Read 6-Page Paper</a>
+          <a href="https://github.com/ibrahimkahramann/beyond-prompt-memory" target="_blank" rel="noopener" class="btn btn-ghost">GitHub Repository</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.__BPM_DATA__ = /*__INLINE_DATA__*/;
+  </script>
+  <script type="module">
+/*__INLINE_WEBGL_JS__*/
+
+/*__INLINE_APP_JS__*/
+
+bootApp(window.__BPM_DATA__, initWebGLScenes);
+  </script>
+</body>
+</html>
