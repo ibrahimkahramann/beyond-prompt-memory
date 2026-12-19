@@ -53,7 +53,7 @@ To prevent conflating preference-detection errors with representation limits, th
 
 ## Key Results (`Qwen/Qwen3-8B`, `bfloat16`, NVIDIA L4 24 GB)
 
-Full analysis, statistical tests, and failure cases are documented in **[paper/report.md](paper/report.md)**. An interactive multi-session replay viewer comparing all 5 methods on real `Qwen/Qwen3-8B` outputs is available in **[demo/index.html](demo/index.html)**.
+Full analysis, statistical tests, and failure cases are documented in **[paper/report.md](paper/report.md)**. **[Open the interactive demo](https://ibrahimkahramann.github.io/beyond-prompt-memory/)** to compare all 5 methods on real `Qwen/Qwen3-8B` outputs across multiple sessions.
 
 ![Overall Joint Success Across Experimental Tracks](results/figures/fig1_overall_comparison.svg)
 
