@@ -1762,14 +1762,14 @@ function initCinematicScene(THREE) {
     extractSubtracted: false,
   };
 
-  // Camera presets carefully framed so 3D action sits cleanly in the right stage (zero prose collision)
+  // Camera presets framed so both the intervention layer AND the deflected right-side output stream stay fully visible
   const CAM_PRESETS = {
     0: { pos: [0.0, 1.8, 19.4], look: [0.0, 0.3, 0.0], shiftX: 2.6, shiftY: -1.15 },
-    1: { pos: [-1.0, 1.1, 16.4], look: [-0.4, 0.0, 0.0], shiftX: 5.8, shiftY: 0.0 },
-    2: { pos: [0.2, 2.5, 23.6], look: [0.0, 0.0, 0.0], shiftX: 5.4, shiftY: 0.0 },
-    3: { pos: [-2.6, 2.4, 19.0], look: [-3.0, 0.0, 0.0], shiftX: 10.6, shiftY: 0.0 },
-    4: { pos: [1.8, 2.2, 18.4], look: [1.4, 0.0, 0.0], shiftX: 4.8, shiftY: 0.0 },
-    5: { pos: [3.8, 1.5, 13.8], look: [2.2, 0.3, 0.0], shiftX: 4.4, shiftY: -0.35 },
+    1: { pos: [-0.6, 1.1, 17.0], look: [-0.2, 0.0, 0.0], shiftX: 4.4, shiftY: 0.0 },
+    2: { pos: [0.6, 2.4, 24.8], look: [0.6, 0.0, 0.0], shiftX: 3.2, shiftY: 0.0 },
+    3: { pos: [-1.5, 2.3, 20.5], look: [-2.0, 0.0, 0.0], shiftX: 9.0, shiftY: 0.0 },
+    4: { pos: [2.2, 2.1, 20.5], look: [2.0, 0.0, 0.0], shiftX: 2.4, shiftY: 0.0 },
+    5: { pos: [3.6, 1.4, 17.8], look: [3.0, 0.35, 0.0], shiftX: 1.6, shiftY: -0.25 },
     6: { pos: [0.0, 5.2, 26.5], look: [0.0, -0.5, 0.0], shiftX: 0.0, shiftY: 0.0 },
   };
 
